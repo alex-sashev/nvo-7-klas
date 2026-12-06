@@ -1,0 +1,8 @@
+# nvo.example.com is parked on this site; its files live in /nvo
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^nvo\.example\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://nvo.example.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^nvo\.example\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/nvo/
+RewriteRule ^(.*)$ /nvo/$1 [L]

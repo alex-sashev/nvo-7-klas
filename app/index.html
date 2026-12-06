@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>НВО 7. клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Caveat:wght@600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging, a bit playful — a study companion for 13-year-olds, run by their parent.
+   IDEA: the school notebook with a sticker sheet. Математика on squared paper (blue), БЕЛ on lined paper (burgundy), red margin line, teacher's pen.
+   Gamification = gold stars (⭐) earned per correct task, levels, a streak flame, sticker badges and a reward shop the parent fills.
+   COLOUR and TYPE: subject colour drives the header band; gold for stars only; red/green pen for marks. Rubik + Caveat for pen marks and numbers.
+   LAYOUT: family screen (children as notebook covers) → child: header (level bar, streak, stars, countdown, subject switch), tabs Днес / Прогрес / Награди. */
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#0d1220);--paper:light-dark(#fff,#151b2d);--grid:light-dark(#dde5f5,#212a43);--ink:light-dark(#17213a,#e7ecf8);--mut:light-dark(#56627f,#9ba6c4);--red:light-dark(#cf3a30,#ff7b70);--green:light-dark(#1b8448,#62d697);--amber:light-dark(#b86a00,#ffbe5c);--gold:light-dark(#d99a00,#ffc93d);--line:light-dark(#d5dbea,#2a3350);
+  --mathC:light-dark(#1f3fb8,#8ea6ff);--mathB:light-dark(#1d3aa8,#16245e);--belC:light-dark(#9a2547,#ff8fb0);--belB:light-dark(#8a1f40,#4a1226);
+  --acc:var(--mathC);--band:var(--mathB)}
+body.bel{--acc:var(--belC);--band:var(--belB)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--acc);color:light-dark(#fff,#0d1220);font-weight:500;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}.btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.gold{background:var(--gold);color:#2a1d00}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,label:focus-within,[role=button]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+.note{color:var(--mut);font-size:14px}
+.pre{white-space:pre-wrap}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.task img.fig{display:block;max-width:100%;height:auto;margin:10px 0 4px;border-radius:8px;background:#fff;padding:4px}
+</style>
+</head>
+<body>
+
+<!-- ============ FAMILY SCREEN ============ -->
+<style>
+.fam{background:linear-gradient(135deg,var(--mathB),var(--belB));color:#fff;padding:30px 0 26px}
+.fam h1{margin:0;font-size:clamp(30px,5.5vw,44px);line-height:1.05}
+.fam p{margin:8px 0 0;color:#e8ecff;max-width:60ch}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:24px 0}
+.cover{position:relative;text-align:left;border:0;border-radius:6px 14px 14px 6px;padding:18px 18px 16px 30px;min-height:190px;cursor:pointer;color:#fff;background:var(--c,#1d3aa8);box-shadow:0 2px 0 rgba(0,0,0,.15),0 10px 24px rgba(20,30,70,.15);display:flex;flex-direction:column;gap:4px}
+.cover::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:4px;background:rgba(255,255,255,.35)}
+.cover .av{font-size:38px;line-height:1}
+.cover b{font-size:24px;line-height:1.1}
+.cover .lv{font-size:14px;color:rgba(255,255,255,.9)}
+.cover .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.cover .chips span{background:rgba(255,255,255,.16);border-radius:99px;padding:2px 10px;font-size:14px}
+.cover .req{position:absolute;top:10px;right:52px;background:var(--gold);color:#2a1d00;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
+.cover .ed{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-size:16px}
+.cover.add{background:transparent;color:var(--mut);border:2px dashed var(--line);align-items:center;justify-content:center;text-align:center;box-shadow:none;padding:18px}
+.cover.add::before{display:none}
+.famfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
+</style>
+<section id="famView" hidden>
+  <header class="fam"><div class="wrap">
+    <h1>НВО 7. клас</h1>
+    <p>Математика и БЕЛ – по малко всеки ден, с проверка, звезди и награди. Кой е на смяна днес?</p>
+  </div></header>
+  <main class="wrap">
+    <div class="kids" id="kids"></div>
+    <div class="famfoot">
+      <button class="btn ghost small" id="parentBtn">🔒 Родителски режим</button>
+      <span class="note">Профилите се виждат само от вашия акаунт в Claude.</span>
+    </div>
+  </main>
+</section>
+
+<!-- dialogs -->
+<style>
+dialog{border:0;border-radius:16px;padding:0;max-width:min(520px,94vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,15,35,.5)}
+dialog form,dialog .dbody{padding:22px}
+dialog h2{margin:0 0 14px;font-size:22px}
+dialog h3{margin:18px 0 8px;font-size:17px}
+.fld{display:grid;gap:4px;margin:0 0 14px}
+.fld>span{font-size:14px;color:var(--mut)}
+.fld input,.fld select,.rw input{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices label{position:relative}
+.choices input{position:absolute;opacity:0;inset:0}
+.choices i{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);font-style:normal;font-size:20px;cursor:pointer}
+.choices input:checked+i{border-color:var(--amber);background:light-dark(#fff6e5,#2c2412)}
+.choices.sw i{width:44px;padding:0;border-color:transparent}
+.choices.txt i{font-size:15px}
+.dacts{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.dacts .r{display:flex;gap:8px}
+.danger{color:var(--red);background:transparent;border:0;min-height:44px;cursor:pointer;padding:0 4px}
+.rw{display:grid;grid-template-columns:56px minmax(0,1fr) 84px 40px;gap:6px;align-items:center;margin-bottom:6px}
+.rw input{width:100%;padding:8px}
+.rw input.e{text-align:center;font-size:20px}
+.rw button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--red);cursor:pointer;font-size:18px}
+.reqs{list-style:none;padding:0;margin:0}
+.bkrow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.bkrow .fld{margin:0;flex:1 1 200px}.vh{position:absolute;opacity:0;width:1px;height:1px}label.btn{display:inline-flex;align-items:center}
+.bksum{list-style:none;padding:0;margin:6px 0 10px;font-size:14px}.bksum li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.reqs li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pin{font-size:28px;letter-spacing:.4em;text-align:center}
+</style>
+<dialog id="kidDlg"><form method="dialog" id="kidForm">
+  <h2 id="kidDlgT">Добави дете</h2>
+  <label class="fld"><span>Име</span><input id="kName" required maxlength="24" autocomplete="off"></label>
+  <div class="fld"><span>Момиче или момче (за обръщението в задачите)</span>
+    <div class="choices txt"><label><input type="radio" name="kG" value="f" checked><i>момиче</i></label><label><input type="radio" name="kG" value="m"><i>момче</i></label></div></div>
+  <div class="fld"><span>Знак</span><div class="choices" id="kAv"></div></div>
+  <div class="fld"><span>Цвят на тетрадката</span><div class="choices sw" id="kCol"></div></div>
+  <label class="fld"><span>Цел (точки от 100 на всеки изпит)</span><select id="kTarget"><option>60–70</option><option>70–80</option><option selected>80–90</option><option>90–100</option></select></label>
+  <p class="note" id="kErr" role="alert"></p>
+  <div class="dacts"><button type="button" class="danger" id="kDel" hidden>Изтрий профила</button><span></span><div class="r"><button type="button" class="btn ghost" id="kCancel">Откажи</button><button class="btn" id="kSave">Запази</button></div></div>
+</form></dialog>
+
+<dialog id="pinDlg"><form method="dialog" id="pinForm">
+  <h2 id="pinT">Родителски режим</h2>
+  <p class="note" id="pinHint"></p>
+  <label class="fld"><span>ПИН (4 цифри)</span><input id="pinIn" class="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label>
+  <p class="note" id="pinErr" role="alert"></p>
+  <div class="dacts"><span></span><div class="r"><button type="button" class="btn ghost" id="pinCancel">Откажи</button><button class="btn">Влез</button></div></div>
+</form></dialog>
+
+<dialog id="parDlg"><div class="dbody">
+  <h2>Родителски режим</h2>
+  <h3>Чакащи награди</h3>
+  <ul class="reqs" id="reqs"></ul>
+  <h3>📅 Календар</h3>
+  <p class="note">Месец или седмица: какво е решавала всеки ден и с какъв резултат, какво предстои утре и кога са класните. Натиснете ден за подробности.</p>
+  <div id="calPar"></div>
+  <h3>📈 Дневник: какво е правила</h3>
+  <p class="note">Последните 2 седмици по дни. Натиснете ред, за да видите всяка задача, грешките с обясненията и какво е питала.</p>
+  <div id="repBox"></div>
+  <h3>📚 Проверка с учебника и помагалото</h3>
+  <p class="note">Бележките, по които работи приложението за тази седмица. До всяко правило има страница от учебника – натиснете, за да отворите оригинала и да сравните. Задачите от помагалото показват страницата и номера си.</p>
+  <div id="srcBox"></div>
+  <h3>💬 Трудност, мнения и лексикон</h3>
+  <ul class="reqs" id="fbList"></ul>
+  <h3>Награди и цени в звезди</h3>
+  <p class="note">Един ден с всички задачи носи около 50–80 ⭐. Бонус задачите носят ×2 ⭐.</p>
+  <div id="rwList"></div>
+  <button type="button" class="btn ghost small" id="rwAdd">＋ Добави награда</button>
+  <h3>📗 Помагало по математика</h3>
+  <p class="note"><b>По желание.</b> Ако качите снимки на помагалото, детето ще получава задачи точно от него, а не измислени. Без него всичко работи както досега.<br>1) Снимайте страниците със задачите <b>и</b> страниците с отговорите от края на книгата.<br>2) Натиснете „Избери страници“ и изберете всички снимки наведнъж.<br>3) Изчакайте да ги прочета, без да затваряте прозореца. Ако спре – изберете ги пак, прочетените се пропускат.<br>След това в екрана на детето се появява бутон „📗 Задачи от помагалото“.</p>
+  <div class="bkrow"><label class="btn small" for="bkMany">📁 Избери страници (много наведнъж)</label><input type="file" id="bkMany" accept="image/*" multiple class="vh">
+  <label class="btn ghost small" for="bkFile">📷 Снимай</label><input type="file" id="bkFile" accept="image/*" capture="environment" multiple class="vh">
+  <button type="button" class="btn ghost small" id="bkStop" hidden>Спри</button><button type="button" class="btn small" id="bkFix" hidden>🔁 Допълни липсващите</button></div>
+  <p class="note" id="bkStatus" role="status"></p>
+  <ul class="bksum" id="bkSum"></ul>
+  <button type="button" class="btn ghost small" id="bkDel" hidden>Изтрий помагалото (за нова година)</button>
+  <h3>Дати на изпитите</h3>
+  <p class="note">Сверете ги с графика на МОН (mon.bg) и поправете, ако трябва.</p>
+  <label class="fld"><span>НВО по български език и литература</span><input type="date" id="sBel"></label>
+  <label class="fld"><span>НВО по математика</span><input type="date" id="sMath"></label>
+  <label class="fld"><span>Нов ПИН (по желание)</span><input id="sPin" class="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
+  <p class="note" id="parErr" role="alert"></p>
+  <div class="dacts"><span class="note">ПИН-ът пази от случайно натискане, не е защита от възрастен.</span><div class="r"><button type="button" class="btn ghost" id="parClose">Затвори</button><button type="button" class="btn" id="parSave">Запази</button></div></div>
+</div></dialog>
+
+<dialog id="cfDlg"><form method="dialog" id="cfForm">
+  <h2 id="cfT"></h2><p id="cfP" class="note"></p>
+  <div class="dacts"><span></span><div class="r"><button type="button" class="btn ghost" id="cfNo">Не</button><button class="btn" id="cfYes">Да</button></div></div>
+</form></dialog>
+
+<!-- ============ CHILD SCREEN ============ -->
+<style>
+.top{background:var(--band);color:#fff;padding:16px 0 0}
+.top .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:10px}
+.who .av{font-size:34px;line-height:1}
+.who b{font-size:20px;display:block;line-height:1.1}
+.who small{color:#e6e9ff;font-size:13px}
+.topbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.back{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.subj{display:inline-flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;gap:4px}
+.subj button{min-height:40px;padding:6px 16px;border-radius:9px;border:0;background:transparent;color:#fff;cursor:pointer;font-weight:500}
+.subj button[aria-pressed=true]{background:#fff;color:var(--band)}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-top:14px;background:rgba(0,0,0,.16);border-radius:12px;padding:10px 14px}
+.xp{display:grid;gap:4px}
+.xp .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.xp .bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .8s}
+.xp span{font-size:13px;color:#e6e9ff}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:99px;padding:4px 12px;font-weight:700;font-size:18px;white-space:nowrap}
+.pill small{font-weight:400;font-size:12px;color:#e6e9ff}
+.top .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:16px}
+.top h1{margin:0;font-size:clamp(24px,4.6vw,34px);line-height:1.05;font-weight:700}
+.top p{margin:6px 0 0;color:#e6e9ff}
+.count{text-align:center;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 18px}
+.count b{display:block;font-family:Caveat,cursive;font-size:clamp(40px,7vw,54px);line-height:1}
+.count span{font-size:13px;color:#e6e9ff}
+.tabs{display:flex;gap:6px;margin-top:16px;overflow-x:auto}
+.tab{min-height:44px;padding:8px 16px;border-radius:10px 10px 0 0;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-weight:500;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.top .row2{grid-template-columns:1fr}.count{justify-self:start}.hud{grid-template-columns:1fr 1fr}.xp{grid-column:1/-1}}
+</style>
+<section id="kidView" hidden>
+<header class="top">
+  <div class="wrap row1">
+    <div class="who"><span class="av" id="kAvTop"></span><div><b id="kNameTop"></b><small id="lvTop"></small></div></div>
+    <div class="subj" role="group" aria-label="Предмет">
+      <button id="sMathBtn" aria-pressed="true">Математика</button>
+      <button id="sBelBtn" aria-pressed="false">БЕЛ</button>
+    </div>
+    <div class="topbtns"><button class="back" id="parTop" title="Родителски режим" aria-label="Родителски режим">🔒 Родител</button><button class="back" id="backBtn">Смени дете</button></div>
+  </div>
+  <div class="wrap vibewrap"><p class="vibe" id="vibe" aria-live="polite"></p></div>
+  <div class="wrap"><div class="hud">
+    <div class="xp"><div class="bar" role="progressbar" aria-label="До следващото ниво" id="xpBar"><i id="xpFill" style="width:0"></i></div><span id="xpTxt"></span></div>
+    <div class="pill" title="Поредни дни с решени задачи">🔥 <span class="num" id="streak">0</span><small>поредни дни</small></div>
+    <div class="pill" title="Звезди за харчене">⭐ <span class="num" id="stars">0</span></div>
+  </div></div>
+  <div class="wrap row2">
+    <div>
+      <h1 id="subjTitle"></h1>
+      <p id="weekLine"></p>
+      <p id="arhLine" class="note" hidden></p>
+      <p id="goalLine"></p>
+    </div>
+    <div class="count"><b id="days">…</b><span>дни до изпита</span></div>
+  </div>
+  <div class="wrap tabs" role="tablist">
+    <button class="tab" role="tab" id="tabToday" aria-selected="true">Днес</button>
+    <button class="tab" role="tab" id="tabProg" aria-selected="false">Прогрес</button>
+    <button class="tab" role="tab" id="tabRew" aria-selected="false">Награди</button>
+    <button class="tab" role="tab" id="tabCal" aria-selected="false">Календар</button>
+    <button class="tab" role="tab" id="tabEx" aria-selected="false">Изпити</button>
+  </div>
+</header>
+
+<style>
+.sheet{margin:22px 0;background:var(--paper);border-radius:6px;box-shadow:0 2px 0 var(--line),0 10px 30px rgba(20,30,70,.08);position:relative;padding:22px 20px 22px 58px;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+body.bel .sheet{background-image:linear-gradient(transparent 27px,var(--grid) 27px);background-size:100% 28px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:40px;width:2px;background:var(--red);opacity:.6}
+.sheet h2{margin:0 0 4px;font-size:24px;line-height:1.15}
+.day{color:var(--mut);margin:0 0 10px}
+.rounds{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.rounds button{min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:14px}
+.rounds button[aria-pressed=true]{border:2px solid var(--acc);color:var(--acc);font-weight:500}
+.task{background:var(--paper);border-radius:8px;padding:12px 14px;margin:12px 0;border:1px solid var(--line);position:relative}
+.task .n{position:absolute;left:-46px;top:8px;width:34px;text-align:center;font-family:Caveat,cursive;font-size:28px;color:var(--acc)}
+.task .kind{font-size:13px;color:var(--mut)}
+.opts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 14px;margin:6px 0 0}
+.opts button{width:100%;min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.opts button[aria-pressed=true]{border:2.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--paper));font-weight:600}
+.opts button:disabled{cursor:default}.opts button.right{border:2.5px solid var(--green);background:color-mix(in srgb,var(--green) 14%,var(--paper))}.opts button.wrong{border:2.5px solid var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
+.howto{font-size:13px;color:var(--acc);margin-top:6px;font-weight:500}
+.own{margin-top:16px;padding:12px 14px;border-radius:10px;border:1.5px dashed var(--acc);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.own p{margin:0;flex:1 1 240px;font-size:14px}.own label{display:inline-flex;align-items:center;cursor:pointer}.own input{position:absolute;opacity:0;width:1px;height:1px}
+.mark{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mark .v{font-family:Caveat,cursive;font-size:26px;line-height:1}
+.mark .v em{font-style:normal;color:var(--gold);font-size:22px;margin-left:8px}
+.ok{color:var(--green)}.bad{color:var(--red)}.half{color:var(--amber)}.miss{color:var(--mut)}
+.mark details{margin-top:6px}.mark summary{cursor:pointer;color:var(--acc);min-height:32px}
+.empty{padding:22px 0;text-align:center}
+.status{min-height:24px;margin:10px 0 0}
+@media(max-width:560px){.sheet{padding:18px 12px 18px 44px}.sheet::before{left:30px}.task .n{left:-40px;width:30px}}
+</style>
+<main id="viewToday" class="wrap">
+  <section class="sheet" aria-labelledby="tTitle">
+    <h2 id="tTitle">Задачите за днес</h2>
+    <p class="day" id="dayLine"></p>
+    <div class="rounds" id="rounds"></div>
+    <div class="empty" id="emptyBox"><p id="emptyMsg">Зареждане…</p><button class="btn" id="genBtn" hidden>Давай задачите 🚀</button></div>
+    <div id="tasks"></div>
+    <p class="status note" id="genStatus" role="status"></p>
+    <div class="prog" id="genProg" hidden><div class="bar"><i></i></div><p class="pl"></p></div>
+    <div class="own" id="ownBox" hidden>
+      <p id="ownTxt">Имаш други задачи за днес – от учителя, от учебника или от помагалото? Снимай ги и ще заменят тези от плана. Аз ще ги реша и ще проверя твоите решения.</p>
+      <span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="bookBtn" hidden>📗 Задачи от помагалото</button><button type="button" class="btn ghost" id="ownOpen">📷 Задачи от учителя</button></span>
+      <div class="stage" id="ownStage" hidden>
+        <p class="note">Снимай всички страници със задачи – една по една. Когато са всички, натисни „Прочети задачите“.</p>
+        <div class="drop"><label for="ownCam" class="cam">📷 <span id="ownCamTxt">Снимай страница</span></label><input type="file" id="ownCam" accept="image/*" capture="environment">
+          <label for="ownGal">🖼 От галерията</label><input type="file" id="ownGal" accept="image/*" multiple></div>
+        <div class="thumbs" id="ownThumbs"></div>
+        <div class="row"><button type="button" class="btn" id="ownGo" disabled>Прочети задачите ✓</button><button type="button" class="btn ghost" id="ownCancel">Откажи</button></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.box{background:var(--paper);border-radius:12px;padding:18px;margin:0 0 22px;border:1px solid var(--line)}
+.box h3{margin:0 0 6px;font-size:20px}
+.drop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.drop label{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;border:2px dashed var(--acc);color:var(--acc);cursor:pointer;font-weight:500}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:88px;height:88px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumbs button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer}
+.dz{display:contents}
+.drop label{gap:6px}
+.working .drop,.working .thumbs button{display:none}
+.drop label.cam{border-style:solid;background:var(--pop,#c8ff2e);color:#14122b}
+.thumbs figure figcaption{position:absolute;left:4px;bottom:4px;background:#14122b;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px}
+.stage{flex:1 1 100%;display:grid;gap:8px}.stage .row{display:flex;gap:8px;flex-wrap:wrap}.stage p{flex:none}
+.prog{margin:12px 0 4px}
+.prog .bar{height:18px;border-radius:999px;border:2.5px solid var(--ol,#14122b);background:var(--paper);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--pop,#c8ff2e) 0 12px,#a6e21a 12px 24px);background-size:34px 34px;animation:barMove 1s linear infinite;transition:width .6s ease}
+.prog.done .bar i{animation:none;background:var(--pop,#c8ff2e)}
+.prog .pl{margin:6px 0 0;font-weight:700;font-size:14px}
+@keyframes barMove{to{background-position:34px 0}}
+@media(prefers-reduced-motion:reduce){.prog .bar i{animation:none}}
+.board{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.board button{min-width:58px;height:50px;padding:0 10px;border-radius:14px;border:2.5px solid var(--ol,#14122b);font:inherit;font-weight:800;font-size:18px;cursor:pointer;box-shadow:2px 2px 0 var(--ol,#14122b)}
+.board .ok{background:#c8ff2e;color:#14122b}.board .half{background:#ffd43b;color:#14122b}.board .bad,.board .miss{background:#ff4d6d;color:#fff}
+.board .fixd{background:#5ce1e6;color:#14122b}
+.boardTxt{margin:4px 0;font-weight:700}
+.fixcta{margin:14px 0;padding:14px;border-radius:14px;border:2.5px solid var(--ol,#14122b);background:light-dark(#fff0f3,#3a1520);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fixcta p{margin:0;flex:1 1 220px}
+.task.fix{outline:3px solid #ff4d6d;outline-offset:3px}
+.task.flash{animation:flash 1.2s ease 2}@keyframes flash{50%{outline-color:#ffd43b}}
+.score{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.score b{font-family:Caveat,cursive;font-size:48px;line-height:1;color:var(--acc)}
+.score .earn{font-family:Caveat,cursive;font-size:36px;color:var(--gold)}
+.bonus{margin-top:14px;padding:14px;border-radius:10px;background:light-dark(#fff8e6,#2a2410);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bonus p{margin:0;flex:1 1 220px;font-weight:700}.bbtns{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+  <section class="box" id="sumBox" hidden>
+    <div class="score"><b id="scoreN"></b><span id="scoreTxt"></span><span class="earn" id="earnTxt"></span></div>
+    <div class="board" id="board" aria-label="Резултат по задачи"></div>
+    <p class="boardTxt" id="boardTxt"></p>
+    <p class="pre" id="sumTxt"></p>
+    <p id="weakTxt" class="note"></p>
+    <div class="fixcta" id="fixCta" hidden><p id="fixTxt"></p><button type="button" class="btn" id="fixGo">🔧 Виж грешките</button></div>
+    <div class="bonus" id="bonusBox"><p id="bonusTxt"></p><span class="bbtns"><button class="btn gold" id="bonus1">⚡ 1 задача · ~3 мин</button><button class="btn gold" id="bonusBtn">🔥 2 задачи · ~6 мин</button></span></div>
+  </section>
+  <section class="box" id="upBox" hidden>
+    <h3 id="upTitle">📄 Провери решенията</h3>
+    <p class="note" id="upHint"></p>
+    <div class="drop">
+      <span id="dropZone" class="dz"><label for="fileCam" class="cam">📷 <span id="camTxt">Снимай решението</span></label><input type="file" id="fileCam" accept="image/*" capture="environment">
+      <label for="file">🖼 От галерията</label><input type="file" id="file" accept="image/*" multiple></span>
+      <button class="btn" id="checkBtn" disabled>Провери</button>
+    </div>
+    <p class="note" id="checkHint"></p>
+    <div class="thumbs" id="thumbs"></div>
+    <p class="status note" id="checkStatus" role="status"></p>
+    <div class="prog" id="checkProg" hidden><div class="bar"><i></i></div><p class="pl"></p></div>
+  </section>
+
+
+<style>
+.chat{display:grid;gap:10px;margin:10px 0}
+.msg{padding:10px 14px;border-radius:12px;max-width:92%;white-space:pre-wrap}
+.msg.me{justify-self:end;background:var(--acc);color:light-dark(#fff,#0d1220)}
+.msg.cl{justify-self:start;background:light-dark(#f1f4fb,#1d2540)}
+.ask{display:flex;gap:8px;align-items:flex-end}
+.voice{display:grid;justify-items:center;gap:8px;margin:12px 0}
+.mic{display:flex;align-items:center;gap:12px;padding:14px 26px 14px 16px;border-radius:999px;border:2.5px solid var(--ol,#14122b);background:var(--pop,#c8ff2e);color:#14122b;font-weight:800;font-size:18px;cursor:pointer;box-shadow:var(--sh,3px 3px 0 #14122b)}
+.mic .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:#fff;border:2.5px solid #14122b}
+.mic.on{background:#ff4d6d;color:#fff}.mic.on .ico{animation:micPulse 1.1s ease-in-out infinite}
+.mic:disabled{opacity:.6;cursor:default}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}50%{box-shadow:0 0 0 12px rgba(255,77,109,0)}}
+@media(prefers-reduced-motion:reduce){.mic.on .ico{animation:none}}
+.live{min-height:1.4em;margin:0;text-align:center;font-style:italic;color:var(--mut)}
+.linkish{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px}
+.msg .say{display:inline-block;margin-left:8px;background:none;border:0;cursor:pointer;font-size:18px;padding:0 2px;vertical-align:middle}
+.ask textarea{flex:1;min-height:48px;max-height:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:16px;resize:vertical}
+</style>
+  <section class="box" id="chatBox" hidden>
+    <h3>Попитай</h3>
+    <p class="note">Нещо не е ясно? Питай – тук няма глупави въпроси, само неизпитани 😉</p>
+    <div class="chat" id="chat"></div>
+    <div class="voice" id="voiceBox" hidden>
+      <button type="button" class="mic" id="micBtn" aria-live="polite"><span class="ico" aria-hidden="true">🎤</span><span id="micTxt">Натисни и кажи въпроса</span></button>
+      <p class="live" id="liveTxt" aria-live="polite"></p>
+      <button type="button" class="linkish" id="typeBtn">⌨️ или го напиши</button>
+    </div>
+    <p class="note" id="kbdHint" hidden>🎤 Натисни микрофона на клавиатурата и кажи въпроса – после „Питай“.</p>
+    <form class="ask" id="askForm"><textarea id="q" rows="2" placeholder="Напиши въпроса си…"></textarea><button class="btn" id="askBtn">Питай</button></form>
+  </section>
+</main>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:30px;line-height:1.1;color:var(--acc)}
+.kpi span{font-size:14px;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.week div{text-align:center;padding:8px 0;border-radius:10px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.week div b{display:block;font-size:22px;line-height:1.2}
+.week div.on{background:light-dark(#fff3d6,#2c2412);border-color:var(--gold);color:var(--ink)}
+.week div.today{outline:2px solid var(--acc);outline-offset:1px}
+table{width:100%;border-collapse:collapse;background:var(--paper)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td.num{text-align:right;white-space:nowrap}
+.plan{list-style:none;padding:0;margin:0}
+.plan li{padding:6px 0;border-bottom:1px solid var(--line)}
+.plan li.now{color:var(--acc);font-weight:500}
+.plan li small{display:block;color:var(--mut);font-weight:400}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<main id="viewProg" class="wrap" hidden>
+  <div class="kpis" id="kpis"></div>
+  <section class="box">
+    <h3>Тази седмица</h3>
+    <p class="note">Цел: поне 5 дни с проверени задачи (по който и да е предмет).</p>
+    <div class="week" id="week"></div>
+  </section>
+  <section class="box">
+    <h3>Проверени задачи</h3>
+    <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Дата</th><th>Тема</th><th>Резултат</th><th>⭐</th><th>За повторение</th></tr></thead><tbody id="hist"></tbody></table></div>
+  </section>
+  <section class="box">
+    <h3>План до изпита</h3>
+    <ul class="plan" id="plan"></ul>
+  </section>
+</main>
+
+<style>
+.bank{display:flex;align-items:center;gap:16px;margin:22px 0;padding:18px;border-radius:14px;background:light-dark(#fff8e6,#2a2410);border:1px solid var(--gold)}
+.bank b{font-family:Caveat,cursive;font-size:56px;line-height:1;color:var(--gold)}
+.bank p{margin:0}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:10px 0}
+.rew{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}
+.rew .e{font-size:34px;line-height:1}
+.rew b{font-size:17px;line-height:1.2}
+.rew .c{color:var(--gold);font-weight:700}
+.rew .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.rew .bar i{display:block;height:100%;background:var(--gold)}
+.claims{list-style:none;padding:0;margin:0}
+.claims li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.badge{text-align:center;padding:14px 8px;border-radius:14px;border:2px dashed var(--line);color:var(--mut)}
+.badge .e{font-size:36px;line-height:1;filter:grayscale(1);opacity:.4}
+.badge b{display:block;font-size:14px;margin-top:6px}
+.badge span{font-size:12px}
+.badge.got{border:2px solid var(--gold);background:light-dark(#fffaf0,#221d10);color:var(--ink)}
+.badge.got .e{filter:none;opacity:1}
+</style>
+<main id="viewCal" class="wrap" hidden><div class="sheet calsheet"><h2>📅 Календар</h2><div id="calKid"></div></div></main>
+<main id="viewEx" class="wrap" hidden>
+<style>
+.exfmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 4px}
+.exfmt div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.exfmt b{display:block;font-family:Caveat,cursive;font-size:32px;line-height:1;color:var(--acc)}
+.exlist{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.exlist a,.mlist a{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;background:var(--paper)}
+.exlist a:hover,.mlist a:hover{border-color:var(--acc)}
+.exlist b{font-size:20px;color:var(--acc)}.exlist small{color:var(--mut)}
+.exlist li.new a{border:2px solid var(--acc)}
+.mlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.steps{margin:6px 0 0;padding-left:22px}.steps li{margin:4px 0}
+</style>
+  <section class="box">
+    <h3 id="exH">Как изглежда изпитът</h3>
+    <p class="note" id="exSub"></p>
+    <div class="exfmt" id="exFmt"></div>
+    <p class="note" id="exTime"></p>
+    <ul class="mlist" id="exModels"></ul>
+  </section>
+  <section class="box">
+    <h3>Истинските изпити от минали години</h3>
+    <p class="note">Официалните тестове на МОН с верните отговори. Отварят се в нов прозорец (PDF). Най-полезни са последните 3–4 години – форматът е като сегашния; по-старите са добри за допълнителни задачи.</p>
+    <ul class="exlist" id="exList"></ul>
+  </section>
+  <section class="box">
+    <h3>Как да решаваш пробен изпит</h3>
+    <ol class="steps">
+      <li>Разпечатай теста или го отвори на компютъра и реши на лист – с часовник, точно колкото е времето на изпита.</li>
+      <li>Не гледай ключа, докато не свършиш.</li>
+      <li>Провери с ключа в края на файла и си запиши точките.</li>
+      <li>Задачите, които не ти излязоха, питай в „Попитай“ (раздел „Днес“) – напиши условието и ще ти обясня стъпка по стъпка.</li>
+    </ol>
+    <p class="note">Съвет: от април – по един пълен изпит в събота.</p>
+  </section>
+  <p class="note">Източник: <a href="https://www.mon.bg/obshto-obrazovanie/natsionalno-vanshno-otsenyavane-nvo/nvo-za-vii-klas/testove-i-verni-otgovori-ot-nvo-za-vii-klas-po-godini/" target="_blank" rel="noopener">МОН – тестове и верни отговори от НВО за VII клас</a> и <a href="https://www.mon.bg/obshto-obrazovanie/natsionalno-vanshno-otsenyavane-nvo/nvo-za-vii-klas/model-na-nvo-za-vii-klas/" target="_blank" rel="noopener">Модел на НВО за VII клас</a>.</p>
+</main>
+<main id="viewRew" class="wrap" hidden>
+  <div class="bank"><b class="num" id="bankN">0</b><div><p><strong>звезди за харчене</strong></p><p class="note" id="bankSub"></p></div></div>
+  <section class="box">
+    <h3>Магазин за награди</h3>
+    <p class="note">Избери награда. Родителят я одобрява и тогава звездите се харчат.</p>
+    <div class="shop" id="shop"></div>
+    <ul class="claims" id="claims"></ul>
+  </section>
+  <section class="box">
+    <h3>Значки</h3>
+    <div class="badges" id="badges"></div>
+  </section>
+  <section class="box">
+    <h3>Как се печелят звезди</h3>
+    <ul class="note" style="margin:0;padding-left:20px">
+      <li>Вярна задача: 10 ⭐, почти вярна: 5 ⭐</li>
+      <li>Всички задачи верни: +10 ⭐</li>
+      <li>Бонус задачи: всичко ×2 (поправена задача: 7 ⭐)</li>
+      <li>Поредни дни: всеки ден в серията носи още 5 ⭐ (до 25 ⭐ на ден)</li>
+      <li>Ниво: събраните звезди общо, и похарчените</li>
+    </ul>
+  </section>
+</main>
+</section>
+
+<!-- ============ NO CLAUDE ============ -->
+<section id="offView" class="wrap" hidden><div class="box" style="margin-top:40px"><h3>Отворете страницата в Claude</h3><p id="offMsg">Профилите и задачите работят, когато сте влезли в Claude.</p></div></section>
+
+<!-- toast -->
+<style>
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;background:#17213a;color:#fff;border-radius:16px;padding:14px 22px;box-shadow:0 10px 40px rgba(0,0,0,.3);text-align:center;transition:.35s;z-index:50;max-width:90vw}
+.pop{position:fixed;right:16px;bottom:16px;z-index:60;width:min(380px,calc(100vw - 32px));background:#fff;color:#14122b;border:3px solid #14122b;border-radius:20px;box-shadow:6px 6px 0 #14122b;padding:12px 14px 14px;transform:translateY(30px) rotate(1deg);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.pop.on{transform:none;opacity:1}
+.pop .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.pop .ph b{background:#c8ff2e;border:2.5px solid #14122b;border-radius:10px;padding:2px 10px;transform:rotate(-2deg);font-weight:800}
+.pop .px{border:0;background:none;font-size:24px;cursor:pointer;color:#14122b;width:36px;height:36px}
+.pop p{margin:6px 0}.pop .pq{font-weight:700}.pop .pwhy{background:#f3f0ff;border-radius:10px;padding:8px 10px;font-size:14px}
+.popopts{display:grid;gap:6px;margin:8px 0}.popopts button,.fbopts button{text-align:left;padding:8px 12px;border-radius:12px;border:2px solid #14122b;background:#fff;color:#14122b;font:inherit;cursor:pointer}
+.popopts .right{background:#c8ff2e}.popopts .wrong{background:#ff4d6d;color:#fff}
+.diffs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 2px}.diffs button{height:42px;border-radius:12px;border:2px solid #14122b;background:hsl(var(--h) 85% 62%);color:#14122b;font:inherit;font-weight:800;cursor:pointer}
+.diffs button.sel{outline:3px solid #14122b;outline-offset:2px;transform:scale(1.08)}
+.diffl{display:flex;justify-content:space-between;font-size:12px}.diffl p{margin:0}
+.fbopts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.fbopts button{padding:6px 10px;font-size:14px}.fbopts button[aria-pressed=true]{background:#c8ff2e}
+.pop textarea{width:100%;box-sizing:border-box;border:2px solid #14122b;border-radius:12px;padding:8px;font:inherit;font-size:15px}
+.repkid h4{margin:14px 0 6px;font-size:17px}
+.srcl{margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.srcl summary{cursor:pointer;font-weight:600}.srcl ul{margin:6px 0 6px 18px}.srcl a.btn{text-decoration:none;font-size:13px;padding:6px 10px}
+.repsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin-bottom:8px}.repsum div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:grid}.repsum b{font-size:20px}.repsum span{font-size:12px;opacity:.75}
+.calnext{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0 10px;background:color-mix(in srgb,var(--acc) 8%,transparent)}.calnext h4,.caldet h4{margin:0 0 4px}.calnext ul,.caldet ul{margin:4px 0 4px 18px;padding:0}.calev{font-size:13px;font-weight:600;color:var(--red);margin:4px 0}
+.calbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.calbar .btn{min-height:36px;padding:4px 12px}.calbar .btn.on,.topbtns .btn.on{outline:2px solid var(--acc)}.caltitle{flex:1;text-align:center;min-width:120px;text-transform:capitalize}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calhd{text-align:center;font-size:12px;opacity:.7}
+.calday{min-height:62px;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden}
+.calgrid.wk .calday{min-height:110px}.calday.out{opacity:.4}.calday.today{border:2px solid var(--acc)}.calday.tmrw{border:2px dashed var(--acc)}.calday.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
+.caln{font-size:12px;font-weight:700}.calchip{font-size:11px;border-radius:6px;padding:1px 4px;white-space:nowrap;color:#fff;background:#8a93a8}.calchip.good{background:#22a463}.calchip.mid{background:#d99a12}.calchip.poor{background:#d8433b}
+.calevt{font-size:10.5px;line-height:1.2;color:var(--red);font-weight:600}.calplan{font-size:10.5px;line-height:1.2;opacity:.75}
+.caldet{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.calpl{font-weight:600;margin:8px 0 2px}
+@media (max-width:520px){.calday{min-height:52px;padding:3px}.calchip{font-size:10px;padding:0 3px}.calevt{font-size:9.5px}}
+.repday{margin:8px 0}.repdate{font-weight:700;font-size:14px;margin:6px 0 4px;opacity:.85}
+.repdoc{border:1px solid var(--line);border-left:5px solid #888;border-radius:10px;padding:6px 10px;margin:4px 0}.repdoc.good{border-left-color:#2fbf71}.repdoc.poor{border-left-color:#e5484d}.repdoc.todo{border-left-color:#f5a524}
+.repdoc summary{cursor:pointer;display:grid;gap:2px}.repline{font-weight:600;font-size:14px}.repst{font-size:13px;opacity:.85}
+.reptasks{margin:6px 0 4px 18px;padding:0;display:grid;gap:5px}.reptasks li{font-size:13px}.reptasks li.ok .rtq{color:#2fbf71}.reptasks li.bad .rtq{color:#ff6b6e}.reptasks li.half .rtq{color:#f5a524}.rtx{font-size:12.5px;opacity:.85;margin-top:2px;white-space:pre-wrap}
+.pop .lexin{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:2px solid #14122b;font:inherit;margin-top:4px}
+.pop .prow{display:flex;gap:10px;align-items:center;margin-top:8px}.pop .btn.small{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.pop{transition:none}}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast b{display:block;font-family:Caveat,cursive;font-size:40px;color:#ffc93d;line-height:1}
+.spark{position:fixed;font-size:22px;pointer-events:none;z-index:49;animation:fly 1.4s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(200deg)}}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<aside class="pop" id="pop" hidden aria-live="polite"><div class="ph"><b id="popH"></b><button type="button" class="px" id="popX" aria-label="Затвори">×</button></div><div id="popB"></div></aside>
+
+<style id="teen">
+/* RESTYLE (teen): sticker sheet / zine. Thick ink outlines, flat offset shadows, loud flat colour fields,
+   Unbounded for titles and big numbers, slight sticker tilts, a talking speech bubble that teases.
+   Математика = electric blue + lime; БЕЛ = hot magenta + sun yellow; gold stays for stars. */
+:root{--ol:light-dark(#14122b,#e9e7ff);--shc:light-dark(#14122b,#000);--sh:4px 4px 0 var(--shc);--sh2:2px 2px 0 var(--shc);
+  --bg:light-dark(#f4f1ff,#0e0c1d);--paper:light-dark(#fff,#1a1830);--line:light-dark(#d8d3f0,#36325a);--grid:light-dark(#e6e1fb,#262343);
+  --mathC:light-dark(#2340ff,#93a3ff);--mathB:#2340ff;--belC:light-dark(#c4145f,#ff86bb);--belB:#d81b6c;
+  --pop:#c8ff2e;--popInk:#14122b;--disp:Unbounded,Rubik,system-ui,sans-serif}
+body.bel{--pop:#ffd43b}
+body{background:var(--bg)}
+.btn{border-radius:999px;border:2.5px solid var(--ol);box-shadow:var(--sh2);font-weight:700;transition:transform .08s,box-shadow .08s}
+.btn:not(:disabled):active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shc)}
+.btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--ol)}
+.btn.gold{background:var(--gold);color:#2a1d00}
+/* family */
+.fam{background:var(--mathB);background-image:radial-gradient(rgba(255,255,255,.18) 1.5px,transparent 1.6px),linear-gradient(120deg,var(--mathB) 0 55%,var(--belB) 55%);background-size:14px 14px,100% 100%;padding:34px 0 30px;border-bottom:3px solid #14122b}
+.fam h1{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;display:inline-block;background:var(--pop);color:var(--popInk);padding:4px 14px 6px;border:3px solid #14122b;box-shadow:5px 5px 0 #14122b;transform:rotate(-2deg)}
+.fam p{font-size:17px;color:#fff;margin-top:14px}
+.cover{border:3px solid var(--ol);border-radius:18px;box-shadow:var(--sh);transition:transform .15s}
+.kids .cover:nth-child(odd){transform:rotate(-1.2deg)}.kids .cover:nth-child(even){transform:rotate(1deg)}
+.kids .cover:hover{transform:rotate(0) translateY(-3px)}
+.cover::before{left:0;right:0;top:auto;bottom:0;width:auto;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 10px,transparent 10px 20px);border-radius:0 0 15px 15px}
+.cover b{font-family:var(--disp);font-weight:800;letter-spacing:-.02em}
+.cover .chips span{background:rgba(0,0,0,.22);font-weight:700}
+.cover.add{border:3px dashed var(--line);box-shadow:none;transform:none!important}
+/* child header */
+.top{background-color:var(--band);background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.6px);background-size:14px 14px;border-bottom:3px solid #14122b}
+.who .av{font-size:30px;width:52px;height:52px;display:grid;place-items:center;background:var(--pop);border:3px solid #14122b;border-radius:16px;box-shadow:3px 3px 0 #14122b;transform:rotate(-6deg)}
+.who b{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em}
+.back{border:2.5px solid #fff;border-radius:999px;font-weight:700}
+.subj{background:rgba(0,0,0,.25);border-radius:999px;border:2.5px solid #14122b}
+.subj button{border-radius:999px;font-weight:700}
+.subj button[aria-pressed=true]{background:var(--pop);color:var(--popInk)}
+.vibewrap{margin-top:14px}
+.top .vibe{position:relative;display:inline-block;margin:0;max-width:min(640px,100%);background:#fff;color:#14122b;font-weight:600;font-size:16px;line-height:1.35;padding:10px 16px;border:3px solid #14122b;border-radius:18px 18px 18px 4px;box-shadow:4px 4px 0 #14122b}
+.top .vibe:empty{display:none}
+.vibe.pop{animation:vibe .35s ease-out}
+@keyframes vibe{0%{transform:scale(.85) rotate(-2deg);opacity:.2}100%{transform:none;opacity:1}}
+.hud{background:rgba(0,0,0,.28);border:2.5px solid #14122b;border-radius:16px}
+.xp .bar{height:14px;border:2px solid #14122b;background:rgba(255,255,255,.25)}
+.xp .bar i{background:repeating-linear-gradient(-45deg,var(--gold) 0 8px,#ffdf6e 8px 16px)}
+.pill{background:#fff;color:#14122b;border:2.5px solid #14122b;box-shadow:2px 2px 0 #14122b}
+.pill small{color:#4b4766}
+.top h1{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,4.4vw,36px)}
+.count{background:var(--pop);color:var(--popInk);border:3px solid #14122b;border-radius:16px;box-shadow:4px 4px 0 #14122b;transform:rotate(3deg)}
+.count b{font-family:var(--disp);font-weight:800;font-size:clamp(36px,6vw,48px);letter-spacing:-.03em}
+.count span{color:var(--popInk);font-weight:600}
+.tab{border-radius:14px 14px 0 0;font-weight:700;border:2.5px solid transparent;border-bottom:0}
+.tab[aria-selected=true]{border-color:#14122b;background:var(--bg)}
+/* worksheet */
+.sheet{border:3px solid var(--ol);border-radius:18px;box-shadow:6px 6px 0 var(--shc)}
+.sheet h2{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;font-size:22px}
+.task{border:2.5px solid var(--ol);border-radius:14px;box-shadow:var(--sh2)}
+.task .n{left:-52px;top:6px;width:38px;height:38px;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:17px;color:var(--popInk);background:var(--pop);border:2.5px solid #14122b;border-radius:50%;transform:rotate(-8deg)}
+.task:nth-child(even) .n{transform:rotate(7deg)}
+.opts button{border:2.5px solid var(--line);border-radius:12px;font-weight:500;transition:transform .08s}
+.opts button:not(:disabled):hover{border-color:var(--ol)}
+.opts button[aria-pressed=true]{border-color:var(--ol);background:var(--pop);color:var(--popInk);box-shadow:var(--sh2);transform:rotate(-1deg)}
+.opts button.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 22%,var(--paper));color:var(--ink);transform:none}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,var(--paper));color:var(--ink);text-decoration:line-through;transform:none}
+.howto{font-weight:700}
+.rounds button{border:2px solid var(--ol);font-weight:600}
+.rounds button[aria-pressed=true]{background:var(--pop);color:var(--popInk);border-color:var(--ol)}
+.mark .v{font-family:var(--disp);font-size:18px;font-weight:800}
+.own{border:3px dashed var(--ol);border-radius:16px}
+/* boxes */
+.box,.kpi,.rew{border:2.5px solid var(--ol);border-radius:18px;box-shadow:var(--sh)}
+.box h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;font-size:18px}
+.score b{font-family:var(--disp);font-weight:800;font-size:44px;letter-spacing:-.03em}
+.score .earn{font-family:var(--disp);font-weight:800;font-size:28px}
+.bonus{border:2.5px solid var(--ol);border-radius:14px;background:light-dark(#fff6cc,#2d2711)}
+.drop label{border:2.5px dashed var(--ol);color:var(--ink);border-radius:999px;font-weight:700}
+.msg{border:2px solid var(--ol);border-radius:16px}
+.msg.me{background:var(--acc);border-radius:16px 16px 4px 16px}
+.msg.cl{border-radius:16px 16px 16px 4px}
+.ask textarea{border:2.5px solid var(--ol);border-radius:14px}
+.kpi b{font-family:var(--disp);font-weight:800;letter-spacing:-.03em}
+.week div{border:2px solid var(--line);border-radius:12px}
+.week div.on{background:var(--pop);color:var(--popInk);border-color:var(--ol)}
+.bank{border:3px solid var(--ol);border-radius:18px;box-shadow:var(--sh);background:var(--gold);color:#2a1d00}
+.bank b{font-family:var(--disp);font-weight:800;color:#2a1d00;font-size:52px}
+.bank .note{color:#4a3a00}
+.badge{border-radius:18px}
+.badge.got{border:2.5px solid var(--ol);box-shadow:var(--sh2);background:var(--pop);color:var(--popInk)}
+.badge.got:nth-child(odd){transform:rotate(-2deg)}.badge.got:nth-child(even){transform:rotate(2deg)}
+.exfmt div{border:2px solid var(--ol)}
+.exfmt b{font-family:var(--disp);font-weight:800;font-size:26px}
+.exlist a,.mlist a{border:2.5px solid var(--ol);border-radius:14px;box-shadow:var(--sh2)}
+dialog{border:3px solid var(--ol);border-radius:20px;box-shadow:8px 8px 0 var(--shc)}
+dialog h2{font-family:var(--disp);font-weight:800;letter-spacing:-.02em}
+.toast{background:#fff;color:#14122b;border:3px solid #14122b;border-radius:20px;box-shadow:6px 6px 0 #14122b;font-weight:600}
+.toast b{font-family:var(--disp);font-weight:800;color:#14122b;background:var(--pop);display:inline-block;padding:2px 12px;border:2.5px solid #14122b;border-radius:12px;transform:rotate(-3deg);margin-bottom:6px;font-size:30px}
+@media(max-width:560px){.task .n{left:-44px;width:32px;height:32px;font-size:14px}.kids .cover{transform:none}.count{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.kids .cover,.badge.got,.count,.who .av{transform:none!important}}
+</style>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+/* ---------- plans (седмиците започват в понеделник) ---------- */
+const MATH=[["2026-12-07","Линейни уравнения","Линейни уравнения, числово равенство, еквивалентни преобразувания","Уроци 47–51 (с. 81–86): числово равенство, линейни уравнения, еквивалентни уравнения и преобразувания"],["2026-12-14","Класна работа 18.12: цели изрази и уравнения","Едночлени, многочлени, формули за съкратено умножение, разлагане на множители, линейни уравнения","Преговор на уроци 8–46 (цели изрази) и 47–51; за класната работа"],["2026-12-21","Уравнения с дробни коефициенти","Линейни уравнения с дробни коефициенти, уравнението (ax+b)(cx+d)=0","Уроци 52–55 (с. 88–93): дробни коефициенти, решаване на уравнения, (ax+b)(cx+d)=0"],["2026-12-28","Ваканция – входящ пробен тест","Смесени задачи: рационални числа, проценти, пропорции, цели изрази, уравнения, лица на фигури","Начален преговор (уроци 1–7) и „Подготвям се за НВО“ (уроци 6–7, 31, 45)"],["2027-01-04","Уравнения с модул, моделиране","Уравнението |ax+b|=c, моделиране с цял израз и с линейни уравнения","Уроци 56–59 (с. 95–100): |ax+b|=c, моделиране с цял израз и с линейни уравнения"],["2027-01-11","Текстови задачи: движение","Задачи от движение с линейни уравнения","Уроци 60–63 (с. 102–107): задачи от движение"],["2027-01-18","Текстови задачи: работа и лихва","Задачи от работа, проста лихва, задачи с капитал","Уроци 64–69 (с. 108–112): задачи от работа, проста лихва, задачи от капитал"],["2027-01-25","Смеси и сплави + обобщение","Задачи от смеси и сплави; обобщение на цели изрази и уравнения","Уроци 70–75 (с. 115–121): смеси и сплави, „Подготвям се за НВО“, обобщение"],["2027-02-01","Основни геометрични фигури","Точка, права, отсечка, лъч, ъгъл, основни построения","Уроци 76–80 (с. 124–131): точка, права, отсечка, лъч, ъгъл, основни построения"],["2027-02-08","Ъгли и успоредни прави","Съседни и противоположни ъгли, ъгли при две прави и секуща, свойства и признаци на успоредни прави","Уроци 81–88 (1. ч. с. 133–137; 2. ч. с. 5–12): съседни и противоположни ъгли, ъгли при две прави и трета, успоредни прави"],["2027-02-15","Триъгълник: ъгли","Сбор на ъглите в триъгълник, външен ъгъл","Уроци 89–95 (2. ч. с. 14–24): триъгълник, сбор на ъглите, външен ъгъл"],["2027-02-22","Еднакви триъгълници","Първи и втори признак за еднаквост, доказателства с обосновка","Уроци 96–102 (2. ч. с. 27–35): еднакви триъгълници, първи и втори признак"],["2027-03-01","Равнобедрен триъгълник, симетрала","Равнобедрен и равностранен триъгълник, симетрала на отсечка, трети признак за еднаквост","Уроци 103–110 (2. ч. с. 37–47): равнобедрен и равностранен триъгълник, симетрала, трети признак"],["2027-03-08","Правоъгълен триъгълник","Катет срещу ъгъл 30°, медиана към хипотенузата, ъглополовяща, височина/медиана/ъглополовяща в равнобедрен триъгълник","Уроци 111–122 (2. ч. с. 49–70): правоъгълен триъгълник с ъгъл 30°, медиана към хипотенузата, ъглополовяща, височина"],["2027-03-15","Неравенства","Числови неравенства, линейни неравенства, интервали и числова ос","Уроци 123–132 (2. ч. с. 73–90): числови и линейни неравенства, числови интервали"],["2027-03-22","Неравенства в триъгълника","Неравенства между страни и ъгли, неравенство на триъгълника","Уроци 133–137 (2. ч. с. 92–99): неравенства между страни и ъгли, неравенство на триъгълника"],["2027-03-29","Успоредник","Свойства и признаци на успоредник, построяване","Уроци 138–142 (2. ч. с. 102–110): успоредник – свойства, признаци, построяване"],["2027-04-05","Пролетна ваканция – пробен тест","Смесени задачи от всички теми досега, ниво НВО","„Подготвям се за НВО“ от уроци 31, 45, 74, 94, 121, 132, 136 + смесени задачи"],["2027-04-12","Правоъгълник, ромб, квадрат","Видове успоредници и техните свойства","Уроци 143–149 (2. ч. с. 111–121): правоъгълник, ромб, квадрат, видове успоредници"],["2027-04-19","Кръгови диаграми и вероятности","Разчитане на кръгови диаграми, вероятност на събитие","Уроци 150–153 (2. ч. с. 124–130): кръгови диаграми, вероятност на събития"],["2027-04-26","Обобщение: числа, изрази, 5–6 клас","Дроби, проценти, степени, формули, разлагане, лица и обеми на тела","Урок 154 (2. ч. с. 132) и начален преговор (уроци 1–7): цели изрази, 5–6 клас"],["2027-05-03","Обобщение: уравнения и неравенства","Линейни уравнения и неравенства, уравнения с модул, текстови задачи","Урок 155 (2. ч. с. 134): уравнения и неравенства"],["2027-05-10","Обобщение: геометрия","Триъгълници, еднаквост, успоредник, правоъгълен триъгълник","Уроци 156–157 (2. ч. с. 136–138): основни геометрични фигури, видове успоредници"],["2027-05-17","Обобщение: задачи с пълно решение","Задачи като 22–24 от НВО: пълно решение с обосновка (геометрия и текстови)","Урок 158 „Какво научих в 7. клас“ (2. ч. с. 140) + задачи с пълна обосновка"],["2027-05-24","Изпитен режим: смесени задачи","Смесени задачи от всички теми, ниво НВО","Всички уроци от двете части; рубриките „Подготвям се за НВО“"],["2027-05-31","Изпитен режим: слабите места","Смесени задачи с акцент върху типичните грешки","Всички уроци от двете части; рубриките „Подготвям се за НВО“"],["2027-06-07","Изпитен режим: последни грешки","Смесени задачи, повторение на типичните грешки","Всички уроци от двете части; рубриките „Подготвям се за НВО“"],["2027-06-14","Финал: лек преговор","Кратки задачи за загрявка, формули","Всички уроци от двете части; рубриките „Подготвям се за НВО“"]];
+/* БЕЛ: по учебниците на „БГ Учебник“ (Български език и Литература за 7. клас) + преговор на творбите от 5.–6. клас от модела на МОН */
+const BEL=[["2026-12-07","Класна работа 10.12: съставно сказуемо, обособени части, сложно съставно изречение (БЕ ур. 14–18)","Из „Немили-недраги“ (Ив. Вазов): глави III и V","„Хайдути“ (Хр. Ботев); звукови промени"],["2026-12-14","БЕ ур. 19: сложно смесено изречение","Из „Немили-недраги“ (Ив. Вазов): глава X и епилог","„Хубава си, моя горо“ (Л. Каравелов); причастия"],["2026-12-21","БЕ ур. 20: пряко, непряко и полупряко предаване на чужда реч","„Една българка“ (Ив. Вазов)","„Отечество любезно, как хубаво си ти!“ (Ив. Вазов); местоимения – видове"],["2026-12-28","Ваканция – пробен тест: звукови промени, сказуемо, обособени части, сложни изречения","Смесено: Чинтулов, Ботев, Вазов","„На прощаване в 1868 г.“ (Хр. Ботев); Из „Немили-недраги“ (Ив. Вазов)"],["2027-01-04","БЕ ур. 21: цитиране; преговор за контролната на 7.01","„Една българка“ (Ив. Вазов)","„Косачи“ (Елин Пелин); неизменяеми части на речта"],["2027-01-11","БЕ ур. 8–9: изявително, повелително и условно наклонение","„Опълченците на Шипка“ (Ив. Вазов)","„Художник“ (В. Ханчев); подробен преразказ"],["2027-01-18","БЕ ур. 10: преизказни глаголни форми","„Опълченците на Шипка“ (Ив. Вазов)","Из „Под игото“: „Представлението“ (Ив. Вазов)"],["2027-01-25","БЕ ур. 11: глаголни времена","„Българският език“ (Ив. Вазов)","Из „Под игото“: „Радини вълнения“ (Ив. Вазов); местоимения – форми и правопис"],["2027-02-01","БЕ ур. 12–13: съвместна употреба на времена и наклонения; трансформиращ преразказ","Обобщителен тест: Българинът във възрожденския свят","„Братчетата на Гаврош“ (Хр. Смирненски)"],["2027-02-08","БЕ ур. 1–2: медиен текст – информационна бележка, репортаж","Из „До Чикаго и назад“ (Ал. Константинов)","„Серафим“ (Й. Йовков)"],["2027-02-15","БЕ ур. 3–4: интервю; извличане на информация от медиен текст","Из „До Чикаго и назад“ (Ал. Константинов)","„Стани, стани, юнак балкански“ и „Вятър ечи, Балкан стене“ (Д. Чинтулов); сложно съчинено изречение"],["2027-02-22","БЕ ур. 5–6: думата като лексикално средство; речников състав","„Бай Ганьо пътува“ (Ал. Константинов)","„Хайдути“ (Хр. Ботев)"],["2027-03-01","БЕ: обобщителни упражнения по морфология","„Бай Ганьо пътува“ (Ал. Константинов)","„Хубава си, моя горо“ (Л. Каравелов); неизменяеми части на речта"],["2027-03-08","БЕ ур. 22–23: дискусия, редактиране на текст","„Неразделни“ (П. Славейков)","„Косачи“ (Елин Пелин)"],["2027-03-15","БЕ: обобщителни упражнения по синтаксис","„Заточеници“ (П. Яворов)","„Художник“ (В. Ханчев)"],["2027-03-22","Звукови промени и правопис – преговор","„По жътва“ (Елин Пелин)","Из „Под игото“ (двете глави)"],["2027-03-29","БЕ ур. 24–26: отговор на нравствен въпрос","„По жицата“ (Й. Йовков)","„Братчетата на Гаврош“ (Хр. Смирненски)"],["2027-04-05","Ваканция – пробен тест: всички езикови теми досега","Смесено: всички творби досега","Пълен пробен вариант по модела на МОН"],["2027-04-12","БЕ ур. 27: анотация; причастия и деепричастие – преговор","„По жицата“ (Й. Йовков)","„Серафим“ (Й. Йовков)"],["2027-04-19","Медиен и научен текст: извличане и обработване на информация","Обобщение: Човекът и обществото","„Една българка“ и „Опълченците на Шипка“ (Ив. Вазов)"],["2027-04-26","Местоимения и неизменяеми части – преговор","Обобщителен тест: Човекът и обществото; отговор на литературен въпрос","„На прощаване в 1868 г.“ (Хр. Ботев)"],["2027-05-03","Подробен преразказ от името на неутрален разказвач (БЕ ур. 13, текстове за преразказ)","Обобщение: Българинът във възрожденския свят","Из „Немили-недраги“; „Българският език“ (Ив. Вазов)"],["2027-05-10","Преразказ от името на герой; разширен свободен отговор","Обобщение: Човекът и обществото","Творбите от 5. и 6. клас: природата и изкуството"],["2027-05-17","Смесени езикови задачи: лексика, звукови промени, причастия, местоимения","Обобщение: творбите от 5. и 6. клас","Из „Под игото“, „Братчетата на Гаврош“, „Серафим“"],["2027-05-24","Изпитен режим: смесени езикови задачи","Смесено: всички творби","Пълен пробен вариант по модела на МОН"],["2027-05-31","Изпитен режим: слабите места","Смесено: всички творби","Типичните грешки"],["2027-06-07","Изпитен режим: последни грешки","Смесено: всички творби","Типичните грешки"],["2027-06-14","Финал: лек преговор","Кратък преговор на творбите","Ключови цитати и герои"]];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date();const T=iso(now);const today0=pd(T);
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const fmt=s=>{const d=pd(s);return d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const weekIdx=P=>{let w=0;P.forEach((p,i)=>{if(pd(p[0])<=today0)w=i});return w};
+const AV=['🦊','🐼','🦉','🐬','🦄','🐯','🐸','🚀','⚽','🎨','🎸','🌻'];
+const COL=['#1d3aa8','#8a1f40','#0f6b55','#6b2fa6','#b4511b','#24525e'];
+const DEF_DATES={bel:'2027-06-18',math:'2027-06-21'};
+const DEF_REW=[{id:'r1',e:'🎮',name:'30 минути игри',cost:100},{id:'r2',e:'🍕',name:'Любима храна за вечеря',cost:250},{id:'r3',e:'💶',name:'5 € джобни',cost:400},{id:'r4',e:'🎬',name:'Кино по избор',cost:600},{id:'r5',e:'🎁',name:'Голяма награда',cost:2000}];
+const LAB_FIX=['✓ Поправено! 💪','ok'];
+const LAB={'вярно':['✓ Вярно! 🔥','ok'],'частично':['≈ Почти! 🤏','half'],'грешно':['✗ Мимо 😬','bad'],'липсва':['– Няма отговор 👻','miss']};
+const MAXB=3;let lastOffer='';
+const BONUS_PUSH=['🔥 Удвои звездите! Още 1–2 бързи задачи и всяка вярна носи ×2 ⭐.','😏 Само 3 минутки и звездите ти се удвояват. Смееш ли?','⚡ Бонус рунд! Една задачка = двойни звезди. Изкушаващо, а?','🏆 Шампионите не спират на финала. Още 1–2 задачи за ×2 ⭐?','🎯 Загрял/а си – сега е моментът. ×2 ⭐ за всяка вярна бонус задача.'];
+
+/* ---------- gamification ---------- */
+const LVN=['Новак','Чирак','Ученик','Откривател','Изследовател','Знаещ','Умник','Майстор','Експерт','Шампион','Легенда'];
+const lvStart=n=>50*n*(n+1);
+function level(xp){let n=0;while(lvStart(n+1)<=xp)n++;return{n:n+1,name:LVN[Math.min(n,LVN.length-1)]+(n>=LVN.length?' '+(n-LVN.length+2):''),from:lvStart(n),to:lvStart(n+1)}}
+const taskXP=r=>r.status==='вярно'?(r.fixed?7:10):r.status==='частично'?5:0;
+function dayXP(d){if(!d.results||!d.results.length)return 0;let x=d.results.reduce((a,r)=>a+taskXP(r),0);if(d.total&&d.score===d.total&&!d.results.some(r=>r.fixed))x+=10;return Math.round(x*(d.bonus?(d.mult||1.5):1))}
+const BADGES=[
+  ['first','🌱','Първа стъпка','Първи проверени задачи',s=>s.checked>=1],
+  ['s3','🔥','Искра','3 поредни дни',s=>s.maxStreak>=3],
+  ['s7','⚡','Цяла седмица','7 поредни дни',s=>s.maxStreak>=7],
+  ['s14','🏅','Желязна воля','14 поредни дни',s=>s.maxStreak>=14],
+  ['s30','👑','Месец без пропуск','30 поредни дни',s=>s.maxStreak>=30],
+  ['p1','💯','Перфектно','Всички задачи верни',s=>s.perfect>=1],
+  ['p5','🎯','Снайпер','5 пъти всичко вярно',s=>s.perfect>=5],
+  ['p20','💎','Диамант','20 пъти всичко вярно',s=>s.perfect>=20],
+  ['both','📚','Двоен удар','Двата предмета в един ден',s=>s.bothDays>=1],
+  ['b1','➕','Бонус ловец','Първи бонус задачи',s=>s.bonus>=1],
+  ['b10','🚀','Ракета','10 пъти бонус задачи',s=>s.bonus>=10],
+  ['m50','🧮','Математик','50 верни по математика',s=>s.correct.math>=50],
+  ['m200','📐','Питагор','200 верни по математика',s=>s.correct.math>=200],
+  ['b50','✍️','Перо','50 верни по БЕЛ',s=>s.correct.bel>=50],
+  ['b200','📖','Книжовник','200 верни по БЕЛ',s=>s.correct.bel>=200],
+  ['l5','⭐','Ниво 5','Стигни ниво 5',s=>s.lv.n>=5],
+  ['l10','🌟','Ниво 10','Стигни ниво 10',s=>s.lv.n>=10]];
+function stats(docs,claims,extra){
+  const done=docs.filter(d=>d.results&&d.results.length);
+  const byDate={};done.forEach(d=>{(byDate[d.date]=byDate[d.date]||[]).push(d)});
+  const dates=Object.keys(byDate).sort();
+  let xp=extra||0,run=0,maxStreak=0,prev=null;const streakXP={};
+  dates.forEach(dt=>{run=prev&&addD(prev,1)===dt?run+1:1;prev=dt;maxStreak=Math.max(maxStreak,run);streakXP[dt]=run>1?5*Math.min(run-1,5):0;xp+=streakXP[dt]});
+  done.forEach(d=>xp+=dayXP(d));
+  let streak=0;if(prev&&(prev===T||prev===addD(T,-1))){streak=run}
+  const correct={math:0,bel:0};done.forEach(d=>d.results.forEach(r=>{if(r.status==='вярно')correct[d.subject]=(correct[d.subject]||0)+1}));
+  const perfect=done.filter(d=>d.total&&d.score===d.total).length;
+  const bothDays=dates.filter(dt=>new Set(byDate[dt].map(d=>d.subject)).size>1).length;
+  const bonus=done.filter(d=>d.bonus).length;
+  const spent=(claims||[]).filter(c=>c.status!=='declined').reduce((a,c)=>a+(+c.cost||0),0);
+  const s={xp,spent,stars:xp-spent,streak,maxStreak,checked:done.length,correct,perfect,bothDays,bonus,dates:new Set(dates),streakXP,lv:level(xp)};
+  s.badges=BADGES.filter(b=>b[4](s)).map(b=>b[0]);return s;
+}
+
+/* ---------- state ---------- */
+let db=null,user=null,sample=null,dict=null,tts=null,pid=null,settings=null,kids=[],kid=null,subj='math',tab='today';
+let fbDocs=[],allDays={},kidSubs={},day=null,dayId=null,files=[],busy=false,editing=null,lastKey='',parentOK=false;
+const base=()=>'data/users/'+pid;
+const plan=()=>subj==='math'?MATH:BEL;
+const pupil=()=>kid&&kid.g==='m'?{w:'ученик',he:'той',done:'решил'}:{w:'ученичка',he:'тя',done:'решила'};
+const examDate=()=>(settings&&settings[subj])||DEF_DATES[subj];
+const rewards=()=>(settings&&Array.isArray(settings.rewards))?settings.rewards:DEF_REW;
+const kidDocs=()=>kid&&allDays[kid.id]||[];
+const subjDocs=()=>kidDocs().filter(d=>d.subject===subj);
+const todayRounds=()=>subjDocs().filter(d=>d.date===T).sort((a,b)=>(a.round||0)-(b.round||0));
+const dayPath=id=>base()+'/'+kid.id+'/days/'+id;
+const kstats=k=>stats(allDays[k.id]||[],k.claims,k.qz&&+k.qz.xp||0);
+
+function show(v){$('famView').hidden=v!=='fam';$('kidView').hidden=v!=='kid';$('offView').hidden=v!=='off'}
+
+/* ---------- subscriptions: one per child, kept while the page is open ---------- */
+function syncKidSubs(){
+  kids.forEach(k=>{if(kidSubs[k.id])return;
+    kidSubs[k.id]=db.collection(base()+'/'+k.id+'/days').orderBy('date','desc').limit(600).onSnapshot(sn=>{
+      allDays[k.id]=sn.docs.map(d=>Object.assign({_id:d.id},d.data()));
+      renderKids();if(kid&&kid.id===k.id)refreshKid();
+    },()=>{})});
+  Object.keys(kidSubs).forEach(id=>{if(!kids.some(k=>k.id===id)){const u=kidSubs[id];if(typeof u==='function')u();delete kidSubs[id];delete allDays[id]}});
+}
+
+/* ---------- family screen ---------- */
+function renderKids(){
+  const k=$('kids');k.textContent='';
+  kids.forEach(c=>{
+    const s=kstats(c);
+    const b=document.createElement('div');b.className='cover';b.style.setProperty('--c',c.col||COL[0]);b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','Отвори '+c.name);
+    const a=document.createElement('span');a.className='av';a.textContent=c.av||'🦊';
+    const n=document.createElement('b');n.textContent=c.name;
+    const lv=document.createElement('span');lv.className='lv';lv.textContent='Ниво '+s.lv.n+' · '+s.lv.name;
+    const ch=document.createElement('div');ch.className='chips';
+    [['🔥 '+s.streak,'поредни дни'],['⭐ '+s.stars,'звезди'],['🏅 '+s.badges.length,'значки']].forEach(([t,l])=>{const x=document.createElement('span');x.textContent=t;x.title=l;ch.append(x)});
+    const pend=(c.claims||[]).filter(x=>x.status==='pending').length;
+    if(pend){const r=document.createElement('span');r.className='req';r.textContent=pend+' за одобрение';b.append(r)}
+    const e=document.createElement('button');e.className='ed';e.type='button';e.textContent='✎';e.setAttribute('aria-label','Редактирай '+c.name);
+    e.onclick=ev=>{ev.stopPropagation();needParent(()=>openKid(c))};
+    b.append(a,n,lv,ch,e);
+    b.onclick=()=>openChild(c.id);b.onkeydown=ev=>{if(ev.target===b&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();openChild(c.id)}};
+    k.append(b)});
+  const add=document.createElement('button');add.className='cover add';add.type='button';
+  add.innerHTML='<span style="font-size:34px">＋</span><b style="font-size:18px">Добави играч</b>';add.onclick=()=>needParent(()=>openKid(null));k.append(add);
+}
+function choiceRow(el,name,vals,cur,sw){el.textContent='';vals.forEach(v=>{const l=document.createElement('label');const i=document.createElement('input');i.type='radio';i.name=name;i.value=v;i.checked=v===cur;const x=document.createElement('i');if(sw){x.style.background=v;x.setAttribute('aria-label','цвят')}else x.textContent=v;l.append(i,x);el.append(l)})}
+function openKid(c){
+  editing=c;$('kidDlgT').textContent=c?'Профил на '+c.name:'Добави дете';$('kName').value=c?c.name:'';
+  document.querySelector('input[name=kG][value='+(c&&c.g==='m'?'m':'f')+']').checked=true;
+  choiceRow($('kAv'),'kAv',AV,c?c.av:AV[kids.length%AV.length]);choiceRow($('kCol'),'kCol',COL,c?c.col:COL[kids.length%COL.length],true);
+  $('kTarget').value=c?c.target:'80–90';$('kDel').hidden=!c;$('kErr').textContent='';$('kidDlg').showModal();$('kName').focus();
+}
+$('kCancel').onclick=()=>$('kidDlg').close();
+$('kidForm').onsubmit=async e=>{
+  e.preventDefault();const name=$('kName').value.trim();if(!name)return;
+  const data={type:'kid',name,g:document.querySelector('input[name=kG]:checked').value,av:(document.querySelector('input[name=kAv]:checked')||{}).value||AV[0],col:(document.querySelector('input[name=kCol]:checked')||{}).value||COL[0],target:$('kTarget').value};
+  $('kSave').disabled=true;
+  try{if(editing)await db.doc(base()+'/'+editing.id).update(data);else await db.doc(base()+'/k'+Date.now().toString(36)).set(Object.assign({created:new Date().toISOString(),claims:[]},data));$('kidDlg').close()}
+  catch(err){$('kErr').textContent='Не успях да запиша ('+(err.code||'грешка')+').'}
+  $('kSave').disabled=false};
+$('kDel').onclick=async()=>{if(!editing)return;$('kidDlg').close();if(!await ask('Да изтрия ли профила на '+editing.name+'?','Звездите, значките и историята му няма да се виждат повече.')){$('kidDlg').showModal();return}
+  try{await db.doc(base()+'/'+editing.id).delete();if(localStorage.getItem('nvoKid')===editing.id)localStorage.removeItem('nvoKid');}catch(err){toast('⚠️','Не успях да изтрия профила.')}};
+
+function ask(t,p){return new Promise(res=>{$('cfT').textContent=t;$('cfP').textContent=p||'';const d=$('cfDlg');const done=v=>{d.close();res(v)};$('cfNo').onclick=()=>done(false);$('cfForm').onsubmit=e=>{e.preventDefault();done(true)};d.oncancel=()=>res(false);d.showModal()})}
+/* ---------- parent mode (PIN) ---------- */
+let afterPin=null;
+function needParent(fn){
+  if(parentOK||(!settings||!settings.pin)&&!kids.length){fn();return}
+  afterPin=fn;const has=settings&&settings.pin;
+  $('pinT').textContent=has?'Родителски режим':'Задайте родителски ПИН';
+  $('pinHint').textContent=has?'Въведете ПИН-а, за да продължите.':'С него одобрявате награди и променяте профилите. Децата не могат да ги променят без него.';
+  $('pinIn').value='';$('pinErr').textContent='';$('pinDlg').showModal();$('pinIn').focus();
+}
+$('pinCancel').onclick=()=>{afterPin=null;$('pinDlg').close()};
+$('pinForm').onsubmit=async e=>{e.preventDefault();const v=$('pinIn').value.trim();if(!/^\d{4}$/.test(v)){$('pinErr').textContent='4 цифри, моля.';return}
+  if(!settings||!settings.pin){try{await saveSettings({pin:v})}catch(err){$('pinErr').textContent='Не успях да запиша.';return}}
+  else if(v!==settings.pin){$('pinErr').textContent='Грешен ПИН.';$('pinIn').value='';return}
+  parentOK=true;setTimeout(()=>parentOK=false,10*60*1000);$('pinDlg').close();const f=afterPin;afterPin=null;if(f)f()};
+async function saveSettings(patch){settings=Object.assign({type:'settings'},settings||{},patch);await db.doc(base()+'/settings').set(settings)}
+$('parentBtn').onclick=()=>needParent(openParent);
+$('parTop').onclick=()=>needParent(openParent);
+let rwDraft=[];
+function openParent(){renderFb();renderReport();renderSrc();renderCalPar();
+  rwDraft=rewards().map(r=>Object.assign({},r));renderRw();renderReqs();
+  renderBook();$('bkStatus').textContent='';$('sBel').value=(settings&&settings.bel)||DEF_DATES.bel;$('sMath').value=(settings&&settings.math)||DEF_DATES.math;$('sPin').value='';$('parErr').textContent='';$('parDlg').showModal();
+}
+function renderRw(){const l=$('rwList');l.textContent='';rwDraft.forEach((r,i)=>{const row=document.createElement('div');row.className='rw';
+  const e=document.createElement('input');e.className='e';e.value=r.e;e.maxLength=4;e.setAttribute('aria-label','Емоджи');e.oninput=()=>r.e=e.value;
+  const n=document.createElement('input');n.value=r.name;n.maxLength=40;n.setAttribute('aria-label','Награда');n.oninput=()=>r.name=n.value;
+  const c=document.createElement('input');c.type='number';c.min=1;c.value=r.cost;c.setAttribute('aria-label','Цена в звезди');c.oninput=()=>r.cost=Math.max(1,Math.round(+c.value||0));
+  const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Махни '+r.name);x.onclick=()=>{rwDraft.splice(i,1);renderRw()};
+  row.append(e,n,c,x);l.append(row)})}
+$('rwAdd').onclick=()=>{rwDraft.push({id:'r'+Date.now().toString(36),e:'🎁',name:'',cost:100});renderRw();$('rwList').lastChild.children[1].focus()};
+function renderReqs(){const ul=$('reqs');ul.textContent='';let any=false;
+  kids.forEach(k=>(k.claims||[]).forEach(c=>{if(c.status!=='pending')return;any=true;
+    const li=document.createElement('li');const t=document.createElement('span');t.textContent=(k.av||'')+' '+k.name+': '+c.e+' '+c.name+' – '+c.cost+' ⭐';
+    const r=document.createElement('span');r.style.display='flex';r.style.gap='6px';
+    const ok=document.createElement('button');ok.className='btn small';ok.textContent='Одобри';ok.onclick=()=>setClaim(k,c.id,'approved');
+    const no=document.createElement('button');no.className='btn ghost small';no.textContent='Откажи';no.onclick=()=>setClaim(k,c.id,'declined');
+    r.append(ok,no);li.append(t,r);ul.append(li)}));
+  if(!any){const li=document.createElement('li');li.className='note';li.textContent='Няма чакащи.';ul.append(li)}}
+async function setClaim(k,cid,status){const claims=(k.claims||[]).map(c=>c.id===cid?Object.assign({},c,{status,decided:new Date().toISOString()}):c);
+  try{await db.doc(base()+'/'+k.id).update({claims});k.claims=claims;renderReqs()}catch(e){$('parErr').textContent='Не успях да запиша.'}}
+$('parClose').onclick=()=>$('parDlg').close();
+$('parSave').onclick=async()=>{const p=$('sPin').value.trim();if(p&&!/^\d{4}$/.test(p)){$('parErr').textContent='ПИН-ът е 4 цифри.';return}
+  const rw=rwDraft.filter(r=>r.name.trim()).map(r=>({id:r.id,e:(r.e||'🎁').trim(),name:r.name.trim(),cost:Math.max(1,+r.cost||1)}));
+  const patch={rewards:rw,bel:$('sBel').value||DEF_DATES.bel,math:$('sMath').value||DEF_DATES.math};if(p)patch.pin=p;
+  try{await saveSettings(patch);$('parDlg').close();if(kid)setSubj(subj)}catch(e){$('parErr').textContent='Не успях да запиша.'}};
+
+/* ---------- child screen ---------- */
+function openChild(id){
+  kid=kids.find(k=>k.id===id);if(!kid){show('fam');return}
+  localStorage.setItem('nvoKid',id);
+  history.replaceState(null,'','#'+id);
+  show('kid');setTab('today');setSubj(localStorage.getItem('nvoSubj_'+id)||'math');
+}
+$('backBtn').onclick=()=>{document.body.classList.remove('bel');kid=null;day=null;dayId=null;localStorage.removeItem('nvoKid');history.replaceState(null,'',location.pathname+location.search);show('fam');renderKids()};
+$('sMathBtn').onclick=()=>setSubj('math');$('sBelBtn').onclick=()=>setSubj('bel');
+function setTab(t){tab=t;$('viewToday').hidden=t!=='today';$('viewProg').hidden=t!=='prog';$('viewRew').hidden=t!=='rew';$('viewEx').hidden=t!=='ex';$('viewCal').hidden=t!=='cal';$('tabCal').setAttribute('aria-selected',t==='cal');if(t==='cal')renderCal($('calKid'),kid);
+  $('tabToday').setAttribute('aria-selected',t==='today');$('tabProg').setAttribute('aria-selected',t==='prog');$('tabRew').setAttribute('aria-selected',t==='rew');$('tabEx').setAttribute('aria-selected',t==='ex');if(t==='ex')renderExams()}
+$('tabToday').onclick=()=>setTab('today');$('tabProg').onclick=()=>setTab('prog');$('tabRew').onclick=()=>setTab('rew');$('tabEx').onclick=()=>setTab('ex');$('tabCal').onclick=()=>setTab('cal');
+const MON='https://www.mon.bg/nfs/';
+const EXAMS={"math":[["2026","19.06.2026","2026/06/nvo26_matematika_7klasotgovori_19062026.pdf"],["2025","20.06.2025","2025/06/nvo-7-klas-math-v2-otgovori-20.06.2025.pdf"],["2024","21.06.2024","2024/06/nvo_math-7klotgovori_21062024.pdf"],["2023","16.06.2023","2023/06/nvo_math_7klas_variant2_16.06.2023.pdf"],["2022","16.06.2022","2022/06/7kl_nvo_math_16062022.pdf"],["2021","18.06.2021","2021/06/nvo-math_7kl_18062021.pdf"],["2020","17.06.2020","2020/06/nvo-viikl-math_17062020.pdf"],["2019","19.06.2019","2019/06/math_190619-7kl.pdf"],["2018","23.05.2018","2018/05/7kl-math_230518.pdf"],["2017","22.05.2017","2018/01/7kl_math_22052017.pdf"],["2016","20.05.2016","2018/01/vo_7kl_math_20052016.pdf"],["2015","22.05.2015","2018/01/v3_math_7kl_may2015.pdf"],["2014","23.05.2014","2018/01/nvo_7klas_math_23_05_2014.pdf"],["2013","23.05.2013","2018/01/test_math_7klas_23_05_13.pdf"],["2012","23.05.2012","2018/01/2012_math_23_mai_7kl.pdf"],["2011","30.05.2011","2018/01/test_math_7kl_30may2011.pdf"],["2010","31.05.2010","2018/01/7kl_math_31may2010_key.pdf"]],"bel":[["2026","17.06.2026","2026/06/nvo26_bel_7klas-otgovori_17062026.pdf"],["2025","18.06.2025","2025/06/nvo7-bel_18062025.pdf"],["2024","19.06.2024","2024/06/nvo_bel-7klotgovori_19062024.pdf"],["2023","13.06.2023","2023/06/nvo_bel_7klas_13062023.pdf"],["2022","14.06.2022","2022/06/7kl_nvo_bel_14062022.pdf"],["2021","16.06.2021","2021/06/nvo-bel_7kl_1606201.pdf"],["2020","15.06.2020","2020/06/nvo-viikl-bel_15062020.pdf"],["2019","17.06.2019","2019/06/7klas-bel_17062019.pdf"],["2018","21.05.2018","2018/05/7kl-bel_210518.pdf"],["2017","19.05.2017","2018/01/7kl_bel_19052017.pdf"],["2016","18.05.2016","2018/01/vo_7kl_bel_18052016.pdf"],["2015","20.05.2015","2018/01/bel_7kl_20.05.2015.pdf"],["2014","21.05.2014","2018/01/nvo_7klas_bel_21_05_2014.pdf"],["2013","21.05.2013","2018/01/bel_7klas_21_05_2013.pdf"],["2012","21.05.2012","2018/01/2012_bel_21_mai_7kl.pdf"],["2011","27.05.2011","2018/01/test_bel_7kl_26may2011.pdf"],["2010","27.05.2010","2018/01/7kl_bel_27may2010_key.pdf"]]};
+const MODELS={"math":[["Модел на НВО 2026/27 (актуален)","2026/09/7-21092026.pdf"],["Листове с формули (позволени на изпита)","2026/09/formuli-nvo-math-7kl-2026-final.pdf"],["Примерни задачи с кратък свободен отговор (2026)","2026/02/model-nvo-mat-7kl-primerni_12022026.pdf"],["Примерни задачи от МОН (2015)","2018/01/primerni_zadachi_matematika_nvo_07.2015.pdf"],["Примерен тест (2011/12)","2018/01/2011_primeren_test_math_7klas.pdf"]],"bel":[["Модел на НВО 2026/27 (актуален)","2026/09/7klas-bel-model-nvo_2027-21092026.pdf"],["Модел на НВО 2025/26","2025/09/model-nvo_7kl_bel-2026_12092025.pdf"],["Примерни задачи от МОН (2015)","2018/01/primerni_zadachi_bel_nvo_10.08.2015.pdf"],["Примерни тестове (2010/11)","2018/01/test_bel_2010_2011.pdf"]]};
+const EXFMT={math:{sub:'Модел на МОН за 2026/27: 24 задачи, максимум 100 точки. Ползват се листове с формули.',f:[['14','с избираем отговор (А, Б, В, Г)'],['7','с кратък свободен отговор – само отговорът, без решение'],['3','със свободен отговор – пълно решение и обосновка']],t:'Първа част – 90 мин. (65 т.) · Втора част – 90 мин. (35 т.)'},
+bel:{sub:'Модел на МОН за 2026/27: 26 задачи, максимум 100 точки.',f:[['18','с избираем отговор (А, Б, В, Г)'],['6','с кратък свободен отговор'],['1','с разширен отговор – текст от 3–4 изречения'],['1','преразказ на непознат текст (от името на разказвач или герой)']],t:'Първа част – 75 мин. · Втора част – 90 мин.'}};
+function renderExams(){const s=subj,F=EXFMT[s];
+  $('exH').textContent=(s==='math'?'Изпитът по математика':'Изпитът по БЕЛ')+' – '+fmt(examDate(s));$('exSub').textContent=F.sub;$('exTime').textContent=F.t;
+  $('exFmt').textContent='';F.f.forEach(([n,t])=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=n;const sp=document.createElement('span');sp.textContent=' задачи '+t;d.append(b,sp);$('exFmt').append(d)});
+  const A=(href,a,b)=>{const x=document.createElement('a');x.href=href;x.target='_blank';x.rel='noopener';const B=document.createElement('b');B.textContent=a;x.append(B);if(b){const sm=document.createElement('small');sm.textContent=b;x.append(sm)}return x};
+  $('exModels').textContent='';MODELS[s].forEach(([t,u])=>{const li=document.createElement('li');li.append(A(MON+u,'📘 '+t));$('exModels').append(li)});
+  $('exList').textContent='';EXAMS[s].forEach(([y,d,u],i)=>{const li=document.createElement('li');if(i<4)li.className='new';li.append(A(MON+u,'НВО '+y,d+' · тест + ключ'));$('exList').append(li)})}
+
+
+function setSubj(s){
+  subj=s;localStorage.setItem('nvoSubj_'+kid.id,s);
+  document.body.classList.toggle('bel',s==='bel');
+  $('sMathBtn').setAttribute('aria-pressed',s==='math');$('sBelBtn').setAttribute('aria-pressed',s==='bel');
+  const P=plan(),wi=weekIdx(P),W=P[wi];
+  $('subjTitle').textContent=s==='math'?'Математика за НВО':'Български език и литература';
+  $('weekLine').textContent='Седмица '+(wi+1)+' от '+P.length+' · '+(s==='math'?W[1]+(/^Уро/.test(W[3])?' · '+W[3].split(' (')[0]:''):W[1]+' · '+W[2]);
+  {const ah=s==='math'&&ARH[W[0]];$('arhLine').hidden=!ah;$('arhLine').textContent=ah?'📗 Помагало „Архимед“: '+ah+' (отговорите са в края, от с. 264)':''}
+  const dn=['неделя','понеделник','вторник','сряда','четвъртък','петък','събота'][now.getDay()];
+  let extra='';if(now.getDay()===6)extra=' · Събота е за пробен тест или преговор – задачите са по желание.';if(now.getDay()===0)extra=' · Неделя е за почивка – задачите са по желание, но пазят серията 🔥';
+  $('dayLine').textContent=dn[0].toUpperCase()+dn.slice(1)+', '+fmt(T)+extra;
+  $('q').placeholder=s==='math'?'Например: защо при задача 3 сменяме знака?':'Например: как да позная обособената част?';
+  $('plan').innerHTML=P.map((w,i)=>'<li'+(i===wi?' class="now"':'')+'>'+(i+1)+'. '+fmt(w[0])+' – '+esc(w[1])+'<small>'+esc(s==='bel'?w[2]+' · Преговор: '+w[3]:w[3]+(ARH[w[0]]?' · Помагало: '+ARH[w[0]]:''))+'</small>'+'</li>').join('');
+  files=[];renderThumbs();ownFiles=[];$('ownStage').hidden=true;$('genStatus').textContent='';$('checkStatus').textContent='';
+  dayId=null;day=null;lastKey='';
+  refreshKid();if(tab==='ex')renderExams();
+}
+function refreshKid(){
+  if(!kid)return;
+  const s=kstats(kid);
+  $('kAvTop').textContent=kid.av||'🦊';$('kNameTop').textContent=kid.name;
+  $('lvTop').textContent='Ниво '+s.lv.n+' · '+s.lv.name;
+  const pct=Math.round((s.xp-s.lv.from)/(s.lv.to-s.lv.from)*100);
+  $('xpFill').style.width=pct+'%';$('xpBar').setAttribute('aria-valuenow',pct);$('xpTxt').textContent=(s.lv.to-s.xp)+' ⭐ до ниво '+(s.lv.n+1);
+  $('streak').textContent=s.streak;$('stars').textContent=s.stars;
+  $('goalLine').textContent='Цел: '+(kid.target||'80–90')+' точки · изпит на '+fmt(examDate());
+  $('days').textContent=Math.max(0,Math.round((pd(examDate())-today0)/864e5));
+  // today's round
+  const R=todayRounds();
+  if(!dayId||!R.some(d=>d._id===dayId))dayId=R.length?R[R.length-1]._id:null;
+  if(!busy){const src=R.find(d=>d._id===dayId)||null;
+        day=src?JSON.parse(JSON.stringify(src)):null;
+    const key=JSON.stringify(day&&{i:day._id,t:day.tasks,r:day.results,c:day.chat,s:day.summary,p:day.picks})+'|'+R.length;
+    if(key!==lastKey){lastKey=key;renderTasks()}}
+  renderRounds(R);renderHist(s);renderRew(s);vibeNow();
+}
+function renderRounds(R){const el=$('rounds');el.textContent='';if(R.length<2)return;
+  R.forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent=(d.book?'Помагало':d.own?'От учителя':d.bonus?'Бонус '+d.round:'Основни')+(d.results?' ✓':'');b.setAttribute('aria-pressed',d._id===dayId);
+    b.onclick=()=>{if(busy)return;dayId=d._id;lastKey='';refreshKid()};el.append(b)})}
+
+const save=async patch=>{
+  day=Object.assign({},day||{},patch,{updatedAt:new Date().toISOString()});const id=day._id;if(!id)return;
+  const arr=allDays[kid.id]||(allDays[kid.id]=[]);const i=arr.findIndex(d=>d._id===id);if(i>=0)arr[i]=Object.assign({},day);else arr.unshift(Object.assign({},day));
+  const data=Object.assign({},day);delete data._id;
+  try{await db.doc(dayPath(id)).set(data)}catch(e){$('checkStatus').textContent='Не успях да запиша ('+(e.code||'грешка')+').'}};
+const isMC=t=>!!(t.options&&t.options.length);
+const LET=o=>{const m=String(o||'').trim().match(/^([А-ГA-D])[)\.\s]/i)||String(o||'').trim().match(/^([А-ГA-D])$/i);return m?m[1].toUpperCase().replace('A','А').replace('B','Б').replace('C','В').replace('D','Г'):''};
+function rightIdx(t){const a=String(t.answer||'').trim();const L=LET(a)||LET(a.slice(0,2));if(L){const i=t.options.findIndex((o,j)=>(LET(o)||'АБВГ'[j])===L);if(i>=0)return i}
+  const al=a.toLowerCase();return t.options.findIndex(o=>{const x=o.replace(/^[А-ГA-D][)\.]\s*/i,'').trim().toLowerCase();return x&&(al===x||al.includes(x))})}
+const mcTasks=()=>day&&day.tasks?day.tasks.filter(isMC):[];
+const wrTasks=()=>day&&day.tasks?day.tasks.filter(t=>!isMC(t)):[];
+const picks=()=>day&&day.picks||{};
+/* tasks to fix: written tasks checked but not right yet (test answers are shown once checked, so they stay) */
+const fixTasks=()=>{if(!day||!day.results||!day.results.length)return[];const res={};day.results.forEach(r=>res[r.n]=r);return wrTasks().filter(t=>!res[t.n]||res[t.n].status!=='вярно')};
+const nums=a=>a.map(t=>t.n||t).join(', ');
+function updCheck(){const pk=picks();const lockedMC=day&&day.results&&day.results.length;
+  const missMC=lockedMC?0:mcTasks().filter(t=>pk[t.n]==null).length;const wl=lockedMC?fixTasks():wrTasks();const wr=wl.length;
+  const ok=!busy&&!!sample&&day&&!missMC&&(wr?files.length>0:!lockedMC);
+  $('checkBtn').disabled=!ok;
+  const h=$('checkHint');if(h)h.textContent=!day||!day.tasks?'':missMC?'Избери отговор на '+(missMC===1?'още 1 тестова задача':'още '+missMC+' тестови задачи')+' горе.':wr&&!files.length?(lockedMC?'Снимай поправките на ':'Снимай решенията на ')+(wr===1?'задача ':'задачи ')+wl.map(t=>t.n).join(', ')+'.':''}
+
+function renderTasks(){
+  const box=$('tasks');box.textContent='';$('bookBtn').hidden=!(subj==='math'&&bookTasks().length);
+  $('ownBox').hidden=!(sample&&subj==='math'&&!busy&&kid);$('ownTxt').textContent=day&&day.tasks&&day.tasks.length?(day.results&&day.results.length?'Имаш още задачи от учителя или от помагалото? Снимай ги и ще ги добавя като нов кръг.':'Имаш други задачи за днес – от учителя, от учебника или от помагалото? Снимай ги и ще заменят тези от плана. Аз ще ги реша и ще проверя твоите решения.'):'Имаш задачи от учителя, от учебника или от помагалото? Снимай ги и ще ги ползваме вместо задачите от плана.';
+  const none=!day||!day.tasks||!day.tasks.length;$('emptyBox').hidden=!none;
+  if(none){$('emptyMsg').textContent=sample?'Тук е подозрително празно… Всяка вярна задача носи 10 ⭐.':'За да получиш задачи, отвори страницата в Claude.';$('genBtn').hidden=!sample;$('upBox').hidden=true;$('chatBox').hidden=true;$('sumBox').hidden=true;$('tTitle').textContent='Задачите за днес';return}
+  $('tTitle').textContent=(day.bonus?'Бонус ×'+String(day.mult||1.5).replace('.',',')+' ⭐':'Задачите за днес')+(day.topic?' · '+day.topic:'');
+  const res={};(day.results||[]).forEach(r=>res[r.n]=r);const mult=day.bonus?(day.mult||1.5):1;
+  day.tasks.forEach(t=>{
+    const d=document.createElement('article');d.className='task';
+    const n=document.createElement('span');n.className='n';n.textContent=t.n+'.';
+    const k=document.createElement('div');k.className='kind';k.textContent=t.kind||'';
+    const x=document.createElement('div');x.className='pre';x.textContent=t.text;
+    d.append(n,k,x);
+    (t.img||[]).forEach(u=>{const im=document.createElement('img');im.className='fig';im.src=u;im.alt='Чертеж към задачата';im.loading='lazy';d.append(im)});
+    const r=res[t.n];
+    if(isMC(t)){const ol=document.createElement('ol');ol.className='opts';const pk=picks()[t.n];const locked=!!r;const ri=locked?rightIdx(t):-1;
+      t.options.forEach((o,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed',pk===i);
+        if(locked){b.disabled=true;if(i===ri)b.classList.add('right');else if(pk===i)b.classList.add('wrong')}
+        else b.onclick=()=>{if(busy)return;const np=Object.assign({},picks());np[t.n]=i;day.picks=np;renderTasks();save({picks:np});if(Math.random()<.45)setVibe(pickOne(PICK_QUIPS,Date.now()),9000)};
+        li.append(b);ol.append(li)});d.append(ol);
+      if(!locked){const hw=document.createElement('div');hw.className='howto';hw.textContent='👆 Цъкни отговора';d.append(hw)}}
+    else if(!r){const hw=document.createElement('div');hw.className='howto';hw.textContent='✍️ На листа, после снимка 📸';d.append(hw)}
+    if(r&&r.status!=='вярно'&&!isMC(t)){d.classList.add('fix');d.id='task-'+t.n;const hw=document.createElement('div');hw.className='howto';hw.textContent='🔧 Прочети обяснението, реши я пак на листа и я снимай 📸';d.append(hw)}else d.id='task-'+t.n;
+    if(r){const m=document.createElement('div');m.className='mark';const l=r.fixed&&r.status==='вярно'?LAB_FIX:LAB[r.status]||[r.status,'miss'];
+      const v=document.createElement('div');v.className='v '+l[1];v.textContent=l[0];const xp=Math.round(taskXP(r)*mult);if(xp){const em=document.createElement('em');em.textContent='+'+xp+' ⭐';v.append(em)}m.append(v);
+      if(r.found){const f=document.createElement('p');f.className='note';f.textContent='Твоят отговор: '+r.found;m.append(f)}
+      if(r.feedback){const f=document.createElement('p');f.className='pre';f.textContent=r.feedback;m.append(f)}
+      if(r.explanation){const det=document.createElement('details');if(r.status!=='вярно')det.open=true;const s=document.createElement('summary');s.textContent=r.status!=='вярно'?'👉 Къде сбърка и как се решава':'Обяснение стъпка по стъпка';const p=document.createElement('p');p.className='pre';p.textContent=r.explanation;det.append(s,p);m.append(det)}
+      d.append(m)}
+    box.append(d)});
+  const wr=wrTasks();$('upBox').hidden=false;$('chatBox').hidden=false;voiceUI();
+  $('upTitle').textContent=wr.length?'📄 Провери решенията':'✅ Провери отговорите';
+  $('dropZone').hidden=!wr.length;$('upHint').textContent=wr.length?(mcTasks().length?'Тестовите задачи ('+mcTasks().map(t=>t.n).join(', ')+') отбелязваш направо горе. ':'')+'Задачи '+wr.map(t=>t.n).join(', ')+' реши на лист'+(subj==='math'?' с цялото решение':'')+', пиши номера на всяка и снимай ясно – може няколко снимки.':'Всички задачи днес са тестови – избери отговорите горе и натисни „Провери“.';
+  const lockedMC=day.results&&day.results.length;const fx=fixTasks();
+  if(lockedMC){$('upTitle').textContent=fx.length?'🔧 Поправи грешките':'🏁 Всичко е проверено';$('dropZone').hidden=!fx.length;
+    $('upHint').textContent=fx.length?'Реши пак '+(fx.length===1?'задача '+fx[0].n:'задачи '+nums(fx))+' на листа (виж обясненията горе), напиши номера и снимай само тях. Ще проверя само поправките.':'Няма какво да поправяш – браво! 🎉'}
+  $('checkBtn').hidden=lockedMC&&!fx.length;$('checkBtn').textContent=lockedMC?'Провери поправките ✓':'Провери';
+  updCheck();
+  if(day.results&&day.results.length){$('sumBox').hidden=false;$('scoreN').textContent=String(day.score).replace('.',',')+' / '+day.total;$('scoreTxt').textContent=day.checks>1?'след '+day.checks+' проверки':'верни задачи';$('earnTxt').textContent='+'+dayXP(day)+' ⭐';$('sumTxt').textContent=day.summary||'';renderBoard();$('weakTxt').textContent=day.weak?'За повторение: '+day.weak:'';
+    const nb=todayRounds().filter(d=>d.bonus).length;const last=todayRounds().slice(-1)[0];
+    const offer=!!sample&&nb<MAXB&&!(last&&last._id!==day._id)&&!fixTasks().length;$('bonusBox').hidden=!offer;
+    $('bonusTxt').textContent=pickOne(BONUS_PUSH,day._id+nb)+(day.weak?' Ще са точно върху това, което ти убягна.':'')+' (Остават '+(MAXB-nb)+' бонуса за днес.)';
+    if(offer&&lastOffer!==day._id+'|'+(day.checks||0)){lastOffer=day._id+'|'+(day.checks||0);setTimeout(()=>setVibe('🔥 Бонус ×2 те чака долу – 1 задача и звездите летят!',12000),2500)}
+  }else $('sumBox').hidden=true;
+  renderChat();
+}
+function renderBoard(){const b=$('board');b.textContent='';const res={};(day.results||[]).forEach(r=>res[r.n]=r);const ok=[],bad=[];
+  day.tasks.forEach(t=>{const r=res[t.n];if(!r)return;const good=r.status==='вярно';(good?ok:bad).push(t.n);const l=r.fixed&&good?['','fixd']:LAB[r.status]||['','miss'];
+    const x=document.createElement('button');x.type='button';x.className=l[1];x.textContent=t.n+' '+(good?(r.fixed?'💪':'✓'):r.status==='частично'?'≈':'✗');
+    x.setAttribute('aria-label','Задача '+t.n+': '+(good?(r.fixed?'поправена':'вярна'):r.status));
+    x.onclick=()=>{const el=$('task-'+t.n);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}};b.append(x)});
+  const fx=fixTasks(),fxn=fx.map(t=>t.n),miss=bad.filter(n=>!fxn.includes(n));
+  $('boardTxt').textContent=[ok.length?'✅ Верни: '+ok.join(', '):'',miss.length?'❌ Грешни: '+miss.join(', ')+' (виж верния отговор)':'',fxn.length?'🔧 За поправка: '+fxn.join(', '):''].filter(Boolean).join('   ');$('fixCta').hidden=!fx.length;
+  if(fx.length)$('fixTxt').textContent='Имаш '+(fx.length===1?'1 задача':fx.length+' задачи')+' за поправка ('+nums(fx)+'). Виж обясненията, реши ги пак и ги снимай – поправена задача носи 7 ⭐, а после те чака бонус ×2 🔥';
+  $('fixGo').onclick=()=>{const f=fixTasks()[0];const el=f&&$('task-'+f.n);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash')}}}
+function renderChat(){const c=$('chat');c.textContent='';(day&&day.chat||[]).forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'me':'cl');d.textContent=m.content;if(m.role!=='user')addSay(d,m.content);c.append(d)})}
+function addSay(d,text){if(!tts||!text)return;const b=document.createElement('button');b.type='button';b.className='say';b.textContent='🔊';b.title='Прочети ми го';b.setAttribute('aria-label','Прочети отговора на глас');
+  b.onclick=()=>{if(b.dataset.on){tts.stop();return}document.querySelectorAll('.say[data-on]').forEach(x=>{delete x.dataset.on;x.textContent='🔊'});b.dataset.on='1';b.textContent='⏹';
+    tts.speak(String(text).slice(0,2000),{language:'bg'}).catch(()=>{}).finally(()=>{delete b.dataset.on;b.textContent='🔊'})};d.append(b)}
+
+/* ---------- prompts ---------- */
+const BOOK='Учебникът е „Математика за 7. клас“, 1. и 2. част, изд. „Просвета“ (П. Нинкова, М. Лилкова, Т. Стоева, И. Шаркова, Л. Раденкова). 1. част: начален преговор (уроци 1–7), цели изрази (8–46: едночлени, многочлени, формулите (a±b)², (a±b)³, (a+b)(a−b), (a±b)(a²∓ab+b²), разлагане на множители чрез изнасяне, чрез формулите, чрез групиране, тъждествени преобразувания), уравнения (47–75: линейни, еквивалентни, с дробни коефициенти, (ax+b)(cx+d)=0, |ax+b|=c, моделиране, задачи от движение, работа, проста лихва, капитал, смеси и сплави), основни геометрични фигури (76–83). 2. част: ъгли при две прави и трета, успоредни прави, триъгълник (84–95), еднакви триъгълници, равнобедрен триъгълник, симетрала, правоъгълен триъгълник, ъглополовяща, височина и медиана (96–122), неравенства, неравенства в триъгълника (123–137), успоредник, правоъгълник, ромб, квадрат (138–149), кръгови диаграми и вероятности (150–153), годишен преговор (154–158). Ползвай термините, означенията и подредбата на решенията от него: „Решение:“, „Решаваме уравнението…“, „Уравнението има единствен корен x = …“, „Отг.“. Задачите да приличат на тези от учебника и от рубриката му „Подготвям се за НВО“ (истински задачи от НВО).';
+const BOOK_B='Учебниците са „Български език за 7. клас“ (И. Инев, П. Върбанова, П. Маркова) и „Литература за 7. клас“ (И. Инев, П. Маркова, В. Инева, Ц. Милчева), изд. „БГ Учебник“. Български език: начален преговор; I. Текстът в медийното и естетическото общуване (ур. 1–4: информационна бележка, репортаж, интервю, извличане на информация от медиен текст, художествен текст); II. Лексикология и фонетика (ур. 5–7: думата като лексикално средство, речников състав, звукови промени); III. Морфология (ур. 8–13: наклонения – изявително, повелително, условно; преизказни форми; глаголни времена; съвместна употреба; времена и наклонения в трансформиращ преразказ); IV. Синтаксис (ур. 14–21: съставно сказуемо, обособено определение, обособено обстоятелствено пояснение, сложно съставно, сложно смесено изречение, пряко/непряко/полупряко предаване на чужда реч, оформяне на цитиране); V. Ученически текстове (ур. 22–27: дискусия, редактиране, отговор на нравствен въпрос, анотация). Литература: I. Българинът във възрожденския свят (Чинтулов, Ботев „На прощаване в 1868 г.“, Вазов – Из „Немили-недраги“, „Една българка“, „Опълченците на Шипка“, „Българският език“); II. Човекът и обществото – норми, ценности, конфликти (Алеко Константинов – Из „До Чикаго и назад“, „Бай Ганьо пътува“; П. Славейков „Неразделни“; П. Яворов „Заточеници“; Елин Пелин „По жътва“; Й. Йовков „По жицата“); след всяка творба има литературно упражнение и задачи за проверка на знанията. Ползвай термините и рубриките от тях. Класът не следва реда на учебника: до началото на декември са взели звукови промени, съставно сказуемо, обособени части, сложно съставно изречение и трансформиращ преразказ, а по литература – Чинтулов, Ботев („На прощаване в 1868 г.“) и Из „Немили-недраги“ (глави I–II); наклоненията и преизказните форми са след Нова година.';
+const ARH={"2026-12-07":"Уравнения, Ниво А (с. 49–66)","2026-12-14":"За класната: Цели изрази, Ниво Б (с. 16–27); Тестове № 1.1–1.4 (с. 182)","2026-12-21":"Уравнения, Ниво А–Б (с. 49–83)","2026-12-28":"Преговор: Цели изрази, Ниво Б–В (с. 16–48)","2027-01-04":"Уравнения, Ниво Б (с. 67–83)","2027-01-11":"Уравнения, Ниво Б – текстови задачи (с. 67–83)","2027-01-18":"Уравнения, Ниво Б–В (с. 67–89)","2027-01-25":"Тестове № 2.1–2.4 (с. 190)","2027-02-01":"Основни геометрични фигури, Ниво А (с. 90–95)","2027-02-08":"Основни геометрични фигури, Ниво Б–В (с. 96–106); Тестове № 3.1–3.4 (с. 198)","2027-02-15":"Еднакви триъгълници, Ниво А (с. 107–116)","2027-02-22":"Еднакви триъгълници, Ниво А–Б (с. 107–126)","2027-03-01":"Еднакви триъгълници, Ниво Б (с. 117–126)","2027-03-08":"Еднакви триъгълници, Ниво В (с. 127–132); Тестове № 4.1–4.4 (с. 206)","2027-03-15":"Неравенства в алгебрата, Ниво А–Б (с. 133–142)","2027-03-22":"Неравенства в триъгълника (с. 145–150); Тестове № 5.1–5.4 (с. 214)","2027-03-29":"Успоредник, Ниво А (с. 151–154)","2027-04-05":"Трета част: Тест № 1 и № 2 за НВО (с. 236–243)","2027-04-12":"Успоредник, Ниво Б–В (с. 155–163); Тестове № 6.1–6.4 (с. 222)","2027-04-19":"Вероятности и статистика (с. 164–181); Тестове № 7.1–7.2 (с. 230)","2027-04-26":"Трета част: Тест № 3 за НВО (с. 244)","2027-05-03":"Трета част: Тест № 4 за НВО (с. 248)","2027-05-10":"Трета част: Тест № 5 за НВО (с. 252)","2027-05-17":"Трета част: Тест № 6 за НВО (с. 256)","2027-05-24":"Трета част: Тест № 7 за НВО (с. 260)","2027-05-31":"Повтори грешните задачи от тестовете","2027-06-07":"Повтори грешните задачи от тестовете"};
+const ARH_B='Ученикът има и помагалото „Математика за 7. клас – книга за ученика“ на изд. „Архимед“: сборник по теми (цели изрази, уравнения, основни геометрични фигури, еднакви триъгълници, неравенства, успоредник, вероятности и статистика) на три нива – А (основно), Б (средно), В (трудно), тестове по темите и 7 теста за подготовка за НВО и прием след 7. клас. Отговорите са в края (с. 264–300).';
+const ARHK={"2026-12-07":["2.А"],"2026-12-14":["1.Б","Т1."],"2026-12-21":["2.А","2.Б"],"2026-12-28":["1.Б","1.В"],"2027-01-04":["2.Б"],"2027-01-11":["2.Б"],"2027-01-18":["2.Б","2.В"],"2027-01-25":["Т2."],"2027-02-01":["3.А"],"2027-02-08":["3.Б","3.В","Т3."],"2027-02-15":["4.А"],"2027-02-22":["4.А","4.Б"],"2027-03-01":["4.Б"],"2027-03-08":["4.В","Т4."],"2027-03-15":["5I.А","5I.Б"],"2027-03-22":["5II.","Т5."],"2027-03-29":["6.А"],"2027-04-05":["НВО1.","НВО2."],"2027-04-12":["6.Б","6.В","Т6."],"2027-04-19":["7.","Т7."],"2027-04-26":["НВО3."],"2027-05-03":["НВО4."],"2027-05-10":["НВО5."],"2027-05-17":["НВО6."],"2027-05-24":["НВО7."]};
+const SECN={'1':'Цели изрази','2':'Уравнения','3':'Основни геометрични фигури','4':'Еднакви триъгълници','5I':'Неравенства в алгебрата','5II':'Неравенства в триъгълника','6':'Успоредник','7':'Вероятности и статистика'};
+const LVR={'1':[6,16,28,49],'2':[49,67,84,90],'3':[90,96,103,107],'4':[107,117,127,133],'5I':[133,137,143,145],'5II':[145,146,147,151],'6':[151,155,160,164],'7':[164,169,175,182]};
+const topicOfPage=pg=>{for(const k in LVR){const r=LVR[k];if(pg>=r[0]&&pg<r[3])return k}return null};
+const lvlOf=(tp,pg)=>{const r=LVR[tp];if(!r||!pg)return'';return pg<r[1]?'А':pg<r[2]?'Б':'В'};
+const keyLabel=(k,lvl)=>{k=String(k);let m;if(m=k.match(/^НВО(\d+)\./))return'Тест за НВО № '+m[1];if(m=k.match(/^Т(\d+\.\d+)\./))return'Тест № '+m[1];if(m=k.match(/^(\d+I*)\./))return(SECN[m[1]]||'Тема '+m[1])+(lvl?', Ниво '+lvl:'');return'Други'};
+const BOOK_TOC='Съдържание на помагалото. Първа част – сборник по теми (всяка на нива А, Б, В): 1. Цели изрази (с. 6–48); 2. Уравнения (с. 49–89); 3. Основни геометрични фигури (с. 90–106); 4. Еднакви триъгълници (с. 107–132); 5. Неравенства – I. в алгебрата (с. 133–144), II. в триъгълника (с. 145–150); 6. Успоредник (с. 151–163); 7. Вероятности и статистика (с. 164–181). Втора част – тестове по темите: Тест № 1.1–1.4 (с. 182), 2.1–2.4 (с. 190), 3.1–3.4 (с. 198), 4.1–4.4 (с. 206), 5.1–5.4 (с. 214), 6.1–6.4 (с. 222), 7.1–7.2 (с. 230). Трета част – тестове за НВО № 1–7 (с. 236, 240, 244, 248, 252, 256, 260). Отговори: първа част от с. 264, втора от с. 292, трета от с. 296.\nКлюч (key) на задача: в първа част задачите са с номера в кръгче; key = „<тема>.<номер>“, където темата е 1, 2, 3, 4, 5I, 5II, 6 или 7 – напр. „2.419“, „5II.12“. Във втора част key = „Т<номер на теста>.<номер на задачата>“, напр. „Т1.3.7“. В трета част key = „НВО<номер на теста>.<номер на задачата>“, напр. „НВО4.12“. Отговорите използват същите ключове: в първа част темата се познава по заглавията в отговорите; отговорите на тестовете са в таблици (ред „№“ и ред „Отг.“) – запиши по един отговор за всяка задача.';
+let book={},bookDocs=[],bookSub=null;
+let bookBase=[],bookSnap=null;
+let NOTES=null;fetch('notes.json').then(r=>r.ok?r.json():null).then(v=>{NOTES=v}).catch(()=>{});
+const EP=(b,p)=>'https://bg.e-prosveta.bg/book/'+b+'?page='+p;
+function weekLessons(W){const m=String(W&&W[3]||'').match(/Уро(?:к|ци)\s+(\d+)(?:\s*[–-]\s*(\d+))?/);if(!m||!NOTES)return[];const a=+m[1],b=+(m[2]||m[1]);return NOTES.lessons.filter(l=>l.n>=a&&l.n<=b)}
+function notesTxt(W){const L=weekLessons(W);if(!L.length)return'';return '\nБележки от учебника (Просвета, '+L.map(l=>'урок '+l.n+' „'+l.t+'“, с. '+l.p.join('–')+': '+l.rules.join(' ')+(l.mistakes.length?' Типични грешки: '+l.mistakes.join(' '):'')).join('\n')+'\nСпазвай точно тези правила и термини. Когато обясняваш правило, посочи урока и страницата (напр. „учебник, урок 54, с. 91“).'}
+function renderSrc(){const box=$('srcBox');if(!box)return;box.textContent='';const P=MATH,wi=weekIdx(P);const L=weekLessons(P[wi]).concat(weekLessons(P[wi+1]||[]));
+  if(!L.length){box.append(el('p','note','Няма бележки за тази и следващата седмица все още.'));return}
+  L.forEach(l=>{const d=el('details','srcl');const s=el('summary',null,'Урок '+l.n+' – '+l.t+' (с. '+l.p.join('–')+')');d.append(s);
+    const ul=el('ul');l.rules.forEach(r=>ul.append(el('li',null,r)));d.append(ul);
+    if(l.mistakes.length)d.append(el('p','note','Типични грешки: '+l.mistakes.join(' ')));
+    const lk=el('div','topbtns');l.p.forEach(pg=>{const a=el('a','btn ghost','📖 Учебник с. '+pg);a.href=EP(l.book,pg);a.target='_blank';a.rel='noopener';lk.append(a)});d.append(lk);box.append(d)})}
+fetch('book.json').then(r=>r.ok?r.json():[]).then(v=>{bookBase=Array.isArray(v)?v:[];if(bookSnap)bookSnap()}).catch(()=>{});
+function syncBook(){if(bookSub||!db||!pid)return;bookSub=db.collection(base()+'/settings/book').onSnapshot(sn=>{bookDocs=sn.docs.map(d=>Object.assign({id:d.id},d.data()));bookSnap=()=>buildBook();buildBook()},()=>{})}
+function buildBook(){{const b={};const docs=bookBase.concat(bookDocs.slice().sort((x,y)=>String(x.at).localeCompare(String(y.at))));
+  docs.forEach(d=>(d.tasks||(d.kind==='tasks'?d.items:null)||[]).forEach(t=>{b[t.key]=Object.assign(b[t.key]||{},t)}));
+  const orph=[];docs.forEach(d=>(d.answers||(d.kind==='answers'?d.items:null)||[]).forEach(a=>{if(b[a.key]&&b[a.key].text)b[a.key].answer=a.answer;else orph.push(a)}));
+  const num=k=>(String(k).match(/(\d+)$/)||[])[1];const left=[];
+  orph.forEach(a=>{if(/^(Т|НВО)/.test(a.key)){left.push(a);return}const n=num(a.key);const c=Object.values(b).filter(t=>t.text&&!t.answer&&!/^(Т|НВО)/.test(t.key)&&num(t.key)===n);if(c.length===1)c[0].answer=a.answer;else left.push(a)});
+  left.forEach(a=>{if(!b[a.key])b[a.key]={key:a.key,answer:a.answer,orphan:true}});
+  book=b;if($('parDlg').open)renderBook();if(kid)renderTasks()}}
+const bookTasks=()=>Object.values(book).filter(t=>t&&t.text);
+const grpOf=k=>{k=String(k);let m;if(m=k.match(/^(НВО\d+|Т\d+\.\d+)\./))return m[1];if(m=k.match(/^(\d+I*)\./))return m[1];return null};
+const nOf=k=>+((String(k).match(/(\d+)$/)||[])[1]||0);
+const grpName=g=>/^НВО/.test(g)?'Тест за НВО № '+g.slice(3):/^Т/.test(g)?'Тест № '+g.slice(1):(SECN[g]||'Тема '+g);
+const grpOrder=g=>/^НВО/.test(g)?3000+ +g.slice(3):/^Т/.test(g)?2000+parseFloat(g.slice(1))*10:({'1':1,'2':2,'3':3,'4':4,'5I':5,'5II':6,'6':7,'7':8}[g]||99);
+function bookAudit(){const G={};const add=g=>G[g]=G[g]||{tasks:new Set(),ans:new Set(),noAns:[],orph:[]};
+  Object.values(book).forEach(t=>{const g=grpOf(t.key);if(!g)return;add(g);if(t.text){G[g].tasks.add(nOf(t.key));if(t.answer)G[g].ans.add(nOf(t.key));else G[g].noAns.push(nOf(t.key))}else if(t.orphan)G[g].orph.push(nOf(t.key))});
+  const out=[];Object.keys(G).sort((a,b)=>grpOrder(a)-grpOrder(b)).forEach(g=>{const x=G[g];const nums=[...x.tasks].sort((a,b)=>a-b);
+    const all=nums.concat(x.orph);const hi=all.length?Math.max(...all):0;let lo=nums.length?nums[0]:hi;if(/^(Т|НВО)/.test(g)||lo<=25)lo=1;
+    const miss=[];for(let n=lo;n<=hi;n++)if(!x.tasks.has(n))miss.push(n);
+    out.push({g,name:grpName(g),count:nums.length,lo:nums[0]||0,hi,miss,noAns:x.noAns.sort((a,b)=>a-b)})});return out}
+const rng=a=>{const r=[];let i=0;while(i<a.length){let j=i;while(j+1<a.length&&a[j+1]===a[j]+1)j++;r.push(j>i?a[i]+'–'+a[j]:''+a[i]);i=j+1}return r.join(', ')};
+function renderBook(){const ul=$('bkSum');ul.textContent='';const A=bookAudit();
+  if(!A.length){const li=document.createElement('li');li.className='note';li.textContent='Още няма качени страници.';ul.append(li)}
+  let tt=0,ta=0,bad=0;A.forEach(x=>{tt+=x.count;ta+=x.count-x.noAns.length;const li=document.createElement('li');
+    const okk=!x.miss.length&&!x.noAns.length;if(!okk)bad++;
+    li.textContent=(okk?'✓ ':'⚠️ ')+x.name+': '+x.count+' задачи'+(x.lo?' (№ '+x.lo+'–'+x.hi+')':'')+(x.miss.length?' · липсват задачи № '+rng(x.miss):'')+(x.noAns.length?' · без отговор: № '+rng(x.noAns):'')+(okk?' · всички с отговор':'');ul.append(li)});
+  if(A.length){const li=document.createElement('li');li.style.fontWeight='600';li.textContent='Общо: '+tt+' задачи, '+ta+' с отговор'+(bad?' · има пропуски – „Допълни липсващите“ ще препрочете само нужните страници.':' · всичко е пълно ✓');ul.append(li)}
+  $('bkFix').hidden=!bad||!!bkRun;$('bkDel').hidden=!bookDocs.length}
+const BOOK_PROMPT='На снимката е страница (или две) от помагалото „Математика за 7. клас – книга за ученика“ (изд. „Архимед“), купено от семейството за лична употреба. '+BOOK_TOC+'\nСтраницата може да е леко завъртяна или наклонена – чети внимателно.\n1) Ако на нея има задачи, препиши ВСИЧКИ в tasks точно, с всички числа и подточки (формули с Unicode: x², x³, √, ·, ≤, ≥, °, дроби като 3/4 или (a+b)/2; без LaTeX). Ако общо условие важи за няколко задачи, повтори го във всяка. Чертеж опиши с думи в квадратни скоби. При избираем отговор сложи вариантите в options („А) …“). page е отпечатаният номер на страницата, на която е задачата.\n2) Ако на нея има отговори, запиши ВСИЧКИ в answers с ключа на задачата.\n3) Ако няма нито задачи, нито отговори (корица, съдържание, увод), върни празни масиви.\nОтговори САМО с JSON: {"tasks":[{"key":"2.419","page":52,"text":"…","options":[]}],"answers":[{"key":"2.419","answer":"x = 3"}]}';
+const bkId=f=>'f_'+String(f.name).replace(/[^A-Za-z0-9._-]/g,'_').slice(0,60)+'_'+f.size;
+let bkRun=null;const bkFiles=new Map();
+async function bookOne(f,hint){const img=await shrink(f);let tries=0;
+  for(;;){try{return await sample.json(BOOK_PROMPT+(hint||''),{modelTier:'complex',images:[img]})}
+    catch(e){if(e&&e.code==='rate_limited'&&tries<6&&bkRun&&!bkRun.stop){tries++;await new Promise(r=>setTimeout(r,20000*tries));continue}throw e}}}
+function normBook(v){const tasks=(v&&v.tasks||[]).filter(x=>x&&x.key&&x.text).map(x=>{const pg=Number(x.page)||null;let key=String(x.key).trim().replace(/^T/,'Т');
+    const tp=pg&&topicOfPage(pg);const m=key.match(/^(\d+I*)\.(\d+)$/)||key.match(/^(?:\d+I*\.)?[АБВ]?\.?(\d+)$/);if(tp&&m)key=tp+'.'+m[m.length-1];
+    const top=(key.match(/^(\d+I*)\./)||[])[1];return{key,page:pg,lvl:top?lvlOf(top,pg):'',text:String(x.text),options:Array.isArray(x.options)?x.options.map(String):[]}});
+  const answers=(v&&v.answers||[]).filter(x=>x&&x.key&&x.answer!=null&&String(x.answer).trim()).map(x=>({key:String(x.key).trim().replace(/^T/,'Т'),answer:String(x.answer)}));
+  return{tasks,answers}}
+async function bookImport(fl){const st=$('bkStatus');if(!sample){st.textContent='За четене на страниците отворете приложението в Claude.';return}
+  if(bkRun){st.textContent='Вече чета страници – изчакайте.';return}
+  const lim=await sample.limits().catch(()=>null);if(lim&&lim.images===false){st.textContent='Тук не могат да се пращат снимки.';return}
+  const done=new Set(bookDocs.map(d=>d.id));const q=fl.filter(f=>!done.has(bkId(f))).sort((a,b)=>a.name.localeCompare(b.name,'bg',{numeric:true}));
+  const skip=fl.length-q.length;if(!q.length){st.textContent='Всички избрани страници вече са прочетени.';return}
+  bkRun={stop:false};$('bkStop').hidden=false;let ok=0,bad=0,nt=0,na=0,i=0;const fails=[];
+  const show=()=>{st.textContent='Чета страниците: '+(ok+bad)+' от '+q.length+(skip?' (пропуснати '+skip+' вече прочетени)':'')+' · намерени '+nt+' задачи и '+na+' отговора'+(bad?' · неуспешни '+bad:'')+'. Не затваряйте страницата.'};show();
+  const worker=async()=>{while(!bkRun.stop&&i<q.length){const f=q[i++];
+    try{const v=normBook(await bookOne(f));await db.doc(base()+'/settings/book/'+bkId(f)).set({type:'book',kind:'mixed',file:f.name,tasks:v.tasks,answers:v.answers,at:new Date().toISOString()});ok++;nt+=v.tasks.length;na+=v.answers.length}
+    catch(e){bad++;fails.push(f.name)}show()}};
+  await Promise.all([worker(),worker()]);
+  const stopped=bkRun.stop;bkRun=null;$('bkStop').hidden=true;
+  if(!stopped&&!bad){await new Promise(r=>setTimeout(r,800));if(await bookFix(true))return}
+  st.textContent=(stopped?'Спряно. ':'Готово. ')+'Прочетени '+ok+' нови страници: '+nt+' задачи и '+na+' отговора.'+(skip?' ('+skip+' вече бяха прочетени.)':'')+(bad?' Неуспешни: '+fails.slice(0,8).join(', ')+(fails.length>8?'…':'')+' – изберете всички пак, ще опитам само тях.':'')}
+async function bookFix(auto){const st=$('bkStatus');if(bkRun||!sample)return false;const A=bookAudit();
+  const tdocs=bookDocs.filter(d=>d.file&&(d.tasks||[]).length),adocs=bookDocs.filter(d=>d.file&&(d.answers||[]).length);
+  const need=new Map();const want=(file,txt)=>{if(!file)return;const a=need.get(file)||[];a.push(txt);need.set(file,a)};
+  const near=(docs,field,g,n)=>{let lo=null,hi=null,lv=-1,hv=1e9;docs.forEach(d=>(d[field]||[]).forEach(t=>{if(grpOf(t.key)!==g)return;const k=nOf(t.key);if(k<n&&k>lv){lv=k;lo=d.file}if(k>n&&k<hv){hv=k;hi=d.file}}));return[lo,hi]};
+  A.forEach(x=>{x.miss.forEach(n=>{const[a,b]=near(tdocs,'tasks',x.g,n);want(a,'задача '+x.g+'.'+n);if(b!==a)want(b,'задача '+x.g+'.'+n)});
+    x.noAns.forEach(n=>{const[a,b]=near(adocs,'answers',x.g,n);want(a,'отговор на '+x.g+'.'+n);if(b!==a)want(b,'отговор на '+x.g+'.'+n)})});
+  if(!need.size){if(!auto)st.textContent='Няма какво да се допълва – или липсващите са на страници, които още не са качени.';return false}
+  const missingFiles=[...need.keys()].filter(f=>!bkFiles.has(f));
+  if(missingFiles.length===need.size){st.textContent='За да допълня, изберете пак всички страници от папката (вече прочетените ще се пропуснат), после натиснете „Допълни липсващите“.';return false}
+  bkRun={stop:false};$('bkStop').hidden=false;$('bkFix').hidden=true;const jobs=[...need.entries()].filter(([f])=>bkFiles.has(f));let i=0,dn=0;
+  const show=()=>{st.textContent='Проверявам за пропуснати задачи и отговори: препрочитам '+dn+' от '+jobs.length+' страници…'};show();
+  const worker=async()=>{while(!bkRun.stop&&i<jobs.length){const[fn,list]=jobs[i++];const f=bkFiles.get(fn);
+    const hint='\nВНИМАНИЕ: при първото четене на тази страница може да са пропуснати: '+[...new Set(list)].slice(0,40).join(', ')+'. Прочети страницата отново много внимателно ред по ред и препиши ВСИЧКИ задачи и отговори на нея (и пропуснатите, ако са тук).';
+    try{const v=normBook(await bookOne(f,hint));await db.doc(base()+'/settings/book/'+bkId(f)+'_r'+Date.now().toString(36)).set({type:'book',kind:'mixed',file:f.name,tasks:v.tasks,answers:v.answers,at:new Date().toISOString()})}catch(e){}
+    dn++;show()}};
+  await Promise.all([worker(),worker()]);bkRun=null;$('bkStop').hidden=true;
+  await new Promise(r=>setTimeout(r,800));const B=bookAudit();const left=B.reduce((a,x)=>a+x.miss.length+x.noAns.length,0);
+  st.textContent=left?'Допълних каквото успях. Остават '+left+' пропуска (виж ⚠️ по-долу) – може да са на страници, които не са избрани, или да не се четат добре на скана. Натиснете пак „Допълни липсващите“ или ми кажете кои са.':'Готово – всички задачи и всички отговори са налице ✓';renderBook();return true}
+$('bkFix').onclick=()=>bookFix(false);
+$('bkMany').onchange=e=>{const fl=[...e.target.files];fl.forEach(f=>bkFiles.set(f.name,f));e.target.value='';if(fl.length)bookImport(fl)};
+$('bkFile').onchange=e=>{const fl=[...e.target.files];fl.forEach(f=>bkFiles.set(f.name,f));e.target.value='';if(fl.length)bookImport(fl)};
+$('bkStop').onclick=()=>{if(bkRun)bkRun.stop=true;$('bkStatus').textContent='Спирам след текущите страници…'};
+$('bkDel').onclick=async()=>{if(!(await ask('Да изтрия ли помагалото?','Ще изтрия всички качени страници и отговори. Решените задачи и звездите остават.')))return;
+  try{for(const d of bookDocs)await db.doc(base()+'/settings/book/'+d.id).delete();$('bkStatus').textContent='Помагалото е изтрито.'}catch(e){$('bkStatus').textContent='Не успях да изтрия.'}};
+function usedBookKeys(){const u=new Set();(allDays[kid.id]||[]).forEach(d=>(d.tasks||[]).forEach(t=>{if(t.key&&d.results&&d.results.length)u.add(t.key)}));(allDays[kid.id]||[]).forEach(d=>{if(d.date===T)(d.tasks||[]).forEach(t=>t.key&&u.add(t.key))});return u}
+function pickBook(n){const P=plan(),wi=weekIdx(P);const used=usedBookKeys();const all=bookTasks().filter(t=>!used.has(t.key));
+  const has=(t,ps)=>ps.some(p=>{const m=p.match(/^(\d+I*)\.([АБВ])$/);return m?t.key.startsWith(m[1]+'.')&&t.lvl===m[2]:t.key.startsWith(p)});const cur=ARHK[P[wi][0]]||[];const prev=P.slice(0,wi).flatMap(w=>ARHK[w[0]]||[]);
+  const num=k=>(k.match(/(\d+)$/)||[0,0])[1]*1;const srt=a=>a.sort((x,y)=>x.key.localeCompare(y.key,'bg',{numeric:true}));
+  let pool=srt(all.filter(t=>has(t,cur)&&t.answer));if(pool.length<n)pool=pool.concat(srt(all.filter(t=>has(t,cur)&&!t.answer)));
+  if(pool.length<n)pool=pool.concat(srt(all.filter(t=>has(t,prev)&&!has(t,cur))));
+  if(pool.length<n)pool=pool.concat(srt(all.filter(t=>!pool.includes(t))));
+  return pool.slice(0,n).sort((x,y)=>x.key.localeCompare(y.key,'bg',{numeric:true}))}
+async function bookRound(){if(busy||!kid)return;const picked=pickBook(4);const st=$('genStatus');if(!picked.length){st.textContent='Всички качени задачи от помагалото са решени. Качете още страници от родителския режим.';return}
+  busy=true;const k0=kid.id,s0=subj,P=plan();
+  try{const tasks=picked.map((t,i)=>({n:i+1,key:t.key,kind:(t.options&&t.options.length?'Избираем отговор':'Задача')+' · помагало'+(t.page?', с. '+t.page:'')+', зад. '+num0(t.key)+(/^(Т|НВО)/.test(t.key)?' ('+keyLabel(t.key)+')':''),text:t.text,options:t.options||[],answer:t.answer||'',solution:'',long:false,fromBook:true,img:t.img||[]}));
+    const R=todayRounds();const main=R.find(d=>!d.bonus&&!d.round)||null;let id,round=0;
+    if(!main)id=s0+'_'+T;else if(!(main.results&&main.results.length))id=main._id;else{const n=R.filter(d=>d.own||d.book).length+1;id=s0+'_'+T+'_p'+n;round=60+n}
+    const doc={subject:s0,date:T,round,bonus:false,book:true,week:weekIdx(P)+1,topic:'Помагало: '+keyLabel(picked[0].key,picked[0].lvl),tasks,results:null,picks:{},chat:[],checks:0,updatedAt:new Date().toISOString()};
+    await db.doc(base()+'/'+k0+'/days/'+id).set(doc);
+    const arr=allDays[k0]||(allDays[k0]=[]);const i=arr.findIndex(d=>d._id===id);if(i>=0)arr[i]=Object.assign({_id:id},doc);else arr.unshift(Object.assign({_id:id},doc));
+    st.textContent='Задачи от помагалото – можеш да ги решаваш направо в него.';busy=false;
+    if(kid&&kid.id===k0&&subj===s0){dayId=id;lastKey='';refreshKid();window.scrollTo({top:$('tasks').getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
+  }catch(e){st.textContent=errMsg(e)}busy=false;renderTasks()}
+const num0=k=>(String(k).match(/(\d+)$/)||['',''])[1];
+const RULES_M='Пиши на прост, ясен български, като търпелив учител за 13-годишни. Формулите пиши с Unicode (x², √, ·, ≤, ≥, °, π), без LaTeX и без markdown. Ползвай термините от българските учебници.';
+const RULES_B='Пиши на прост, ясен и безупречно правилен книжовен български, като търпелив учител за 13-годишни. Без markdown. Ползвай термините от българските учебници. Не измисляй цитати: цитирай стих или изречение от творба само ако си напълно сигурен, че е дословно; иначе питай без цитат.';
+const rules=()=>subj==='math'?RULES_M:RULES_B;
+const JSON_FMT='Отговори САМО с JSON: {"topic":"кратко име на темата","tasks":[{"n":1,"kind":"Избираем отговор","text":"условие (с текста, ако има)","options":["А) …","Б) …","В) …","Г) …"],"answer":"верен отговор или какво се очаква","solution":"кратко решение","long":false}]}. При избираем отговор answer започва с буквата на верния отговор, напр. „Б) …“. При задачи без избор options е []; long е true само за задача с по-дълъг писмен отговор.';
+const recentWeak=()=>subjDocs().filter(d=>d.weak).slice(0,6).map(d=>d.weak).join('; ');
+function genPrompt(){
+  const P=plan(),wi=weekIdx(P),W=P[wi],pp=pupil(),weak=recentWeak(),tgt=kid.target||'80–90';
+  const weakTxt=(weak?'\nНапоследък '+pp.he+' греши в: '+weak+'. Ако е подходящо, нека задача 3 или 4 упражнява някое от тези умения.':'')+recentDiff();
+  if(subj==='math'){
+    const done=P.slice(0,wi).map(w=>w[1]).join('; ')||'начален преговор (рационални числа, степени, пропорции, вероятности и статистика), едночлени, многочлени, формули за съкратено умножение, разлагане на множители, тъждествени преобразувания';
+    return 'Ти си учител по математика. '+BOOK+' '+ARH_B+(ARH[W[0]]?' Тази седмица в помагалото: '+ARH[W[0]]+'.':'')+notesTxt(W)+' Не преписвай задачи от учебника или помагалото – съставяй свои в същия стил.\nСъздай 4 задачи за '+pp.w+' в 7. клас в България, който/която се подготвя за НВО по математика (цел '+tgt+' точки от 100). Има домашни от училище, затова задачите са кратки (общо около 20–25 минути).\nИзпитът по модела на МОН за 2026/27 има 24 задачи: 14 с избираем отговор (А, Б, В, Г), 7 с кратък свободен отговор (само отговор, без решение; може с подточки А) и Б), често с диаграма, таблица или моделиране) и 3 със свободен отговор (пълно решение и обосновка). Освен материала от 7. клас включва и: делимост, рационални числа, проценти, лица и обиколки, координатна система, ръбести и валчести тела, множества, вероятност, диаграми, пропорции, средно аритметично, линейни неравенства.\nЗадачи 1 и 2: по темата на седмицата: '+W[1]+' ('+W[2]+'; '+W[3]+'). Едната с избираем отговор (4 възможности А), Б), В), Г), една вярна) като в част 1 на НВО, другата с кратък свободен отговор.\nЗадача 3: преговор на по-ранна тема от 7. клас, избери една от: '+done+'.\nЗадача 4: преговор на материал от 5–6 клас в стил НВО (дроби, проценти, пропорции, лица и обиколки, тела, статистика). В изпитните седмици (от седмица 24 нататък, сега е седмица '+(wi+1)+') задача 4 да е с пълно решение и обосновка (като 3-те задачи от втората част на изпита).'+weakTxt+'\nЗадачите да са в стил НВО. Ако има геометрия, опиши фигурата с думи достатъчно ясно, за да се начертае.\n'+RULES_M+'\n'+JSON_FMT;
+  }
+  const earlier=[...new Set(P.slice(0,wi+1).flatMap(w=>[w[2],w[3]]).filter(s=>s&&!/^(Смесено|Обобщение|Пълен|Типичните|Ключови|Кратък)/.test(s)))].join('; ');
+  const wd=now.getDay();
+  const litNow=/^(Смесено|Обобщение|Кратък)/.test(W[2])?'по избор от: '+earlier:W[2];
+  const t3=wd===1||wd===3||wd===5?'Задача 3: избираем отговор по литература – творбата, която учат в клас: '+litNow+'.':'Задача 3: избираем отговор по литература – преговор за НВО: '+W[3]+' (ако там няма творба, избери от: '+earlier+').';
+  const t4=wd===5||wd===6?'Задача 4 – създаване на текст: дай кратък неизучаван художествен текст (около 150–200 думи, напиши го сам) и поискай подробен преразказ '+(wd===6?'от името на посочен герой':'от името на неутрален разказвач')+'. long е true.'
+    :wd===2||wd===4?'Задача 4 – работа с текст: дай кратък научен или медиен текст (около 100–140 думи, напиши го сам) и задай въпрос с кратък свободен отговор, който изисква да се извлече и обработи информация от него.'
+    :'Задача 4 – разширен свободен отговор: „В текст от 3–4 изречения запишете…“ за идея, внушение или герой от творбата, която учат в клас, или от творба за преговор. long е true.';
+  return 'Ти си учител по български език и литература. '+BOOK_B+'\nСъздай 4 задачи за '+pp.w+' в 7. клас в България, който/която се подготвя за НВО по БЕЛ (цел '+tgt+' точки от 100). Има домашни от училище, затова задачите са кратки (общо около 20–25 минути).\nИзпитът по модела на МОН има 26 задачи: 18 с избираем отговор (А, Б, В, Г, само един верен), 6 с кратък свободен отговор, 1 с разширен свободен отговор (текст от 3–4 изречения) и 1 за създаване на текст (подробен преразказ на неизучавана художествена творба от името на неутрален разказвач или на посочен герой).\nЗадача 1: избираем отговор по езиковата тема, която учат в клас тази седмица: '+W[1]+'.\nЗадача 2: кратък свободен отговор по езиков материал от 5–7 клас (напр. поправи правописна или пунктуационна грешка, преобразувай част в подчинено изречение, определи вид местоимение, време или наклонение, предай чужда реч непряко). Може да е по темата на седмицата или по езиков преговор за НВО: '+W[3]+'.\n'+t3+' Питай за герои, конфликт, тема, идея, внушения, изразни средства, жанр или автор.\n'+t4+weakTxt+'\n'+RULES_B+'\n'+JSON_FMT;
+}
+function bonusPrompt(cnt){cnt=cnt||2;
+  const P=plan(),wi=weekIdx(P),W=P[wi],pp=pupil();
+  const miss=(day.results||[]).filter(r=>r.status!=='вярно').map(r=>{const t=day.tasks.find(x=>x.n===r.n);return t?t.kind+': '+t.text.slice(0,160):''}).filter(Boolean);
+  const focus=miss.length?'Днес '+pp.he+' сбърка в тези задачи:\n- '+miss.join('\n- ')+'\nНаправи '+cnt+(cnt===1?' нова, подобна задача, която упражнява':' нови, подобни задачи, които упражняват')+' същите умения (не същите задачи).':'Днес '+pp.he+' реши всичко вярно. Направи '+cnt+(cnt===1?' малко по-трудна задача':' малко по-трудни задачи')+' (ниво като трудните задачи на НВО) по темата на седмицата и по-ранни теми.';
+  const subjTxt=subj==='math'?'математика (тема на седмицата: '+W[1]+')':'български език и литература (езикова тема: '+W[1]+'; творба: '+W[2]+'; преговор: '+W[3]+')';
+  return (subj==='math'?BOOK+notesTxt(W):BOOK_B)+'\nТи си учител. Бонус задачи по '+subjTxt+' за '+pp.w+' в 7. клас, подготовка за НВО. '+focus+''+(cnt===1?'\nЕдна кратка задача за около 3 минути.':'\nПоне една задача с избираем отговор (А), Б), В), Г)). Кратки задачи, общо около 5–6 минути.')+recentDiff()+' Без задачи за преразказ.\n'+rules()+'\n'+JSON_FMT;
+}
+const ctx=()=>(subj==='math'?'Ученик в 7. клас в България се подготвя за НВО по математика.'+notesTxt(plan()[weekIdx(plan())]):'Ученик в 7. клас в България се подготвя за НВО по български език и литература.')+' Обръщай се към '+(kid.g==='m'?'него в мъжки род':'нея в женски род')+'. Цел: '+(kid.target||'80–90')+' точки. Тема: '+(day.topic||'')+'.\nЗадачите с верните отговори (само за теб):\n'+JSON.stringify(day.tasks)+(day.results?'\nРезултат от проверката:\n'+JSON.stringify(day.results):'');
+const cleanTasks=(v,max)=>(v&&v.tasks||[]).filter(t=>t&&t.text).slice(0,max||6).map((t,i)=>({n:i+1,kind:String(t.kind||''),text:String(t.text),options:Array.isArray(t.options)?t.options.map(String):[],answer:String(t.answer||''),solution:String(t.solution||''),long:!!t.long}));
+const errMsg=e=>e&&e.code==='rate_limited'?'Твърде много заявки – опитай след малко.':e&&e.code==='not_granted'?'Claude не е разрешен за тази страница.':'Не се получи. Опитай пак.';
+
+async function generate(isBonus,cnt){
+  if(busy||!sample||!kid)return;busy=true;$('genBtn').disabled=true;$('bonusBtn').disabled=true;$('bonus1').disabled=true;
+  const st=isBonus?$('checkStatus'):$('genStatus');st.textContent='';const pg=progress(isBonus?'checkProg':'genProg',['🎲 Избирам темата…','✍️ Измислям задачите…','🧮 Проверявам отговорите…','📦 Подреждам листа…'],35);
+  const k0=kid.id,s0=subj,P=plan();
+  try{const v=await sample.json(isBonus?bonusPrompt(cnt):genPrompt(),{modelTier:'complex'});
+    const tasks=isBonus?cleanTasks(v,cnt||2):cleanTasks(v);if(!tasks.length)throw{message:'празен отговор'};
+    const round=isBonus?todayRounds().filter(d=>d.bonus).length+1:0;
+    const id=s0+'_'+T+(round?'_b'+round:'');
+    const doc={subject:s0,date:T,round,bonus:!!round,mult:round?2:1,week:weekIdx(P)+1,topic:String(v.topic||'').slice(0,80)||P[weekIdx(P)][1],tasks,results:null,chat:[],checks:0,updatedAt:new Date().toISOString()};
+    await db.doc(base()+'/'+k0+'/days/'+id).set(doc);
+    const arr=allDays[k0]||(allDays[k0]=[]);if(!arr.some(d=>d._id===id))arr.unshift(Object.assign({_id:id},doc));
+    pg.done('✅ Задачите са готови!');st.textContent='';busy=false;
+    if(kid&&kid.id===k0&&subj===s0){dayId=id;lastKey='';refreshKid();window.scrollTo({top:$('tasks').getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
+  }catch(e){pg.fail();st.textContent=errMsg(e)}
+  busy=false;$('genBtn').disabled=false;$('bonusBtn').disabled=false;$('bonus1').disabled=false;
+}
+$('bookBtn').onclick=()=>bookRound();
+$('genBtn').onclick=()=>{if(subj==='math'&&pickBook(4).length>=4)bookRound();else generate(false)};$('bonusBtn').onclick=()=>generate(true,2);$('bonus1').onclick=()=>generate(true,1);
+/* ---------- progress bar: steps advance with time, the bar never stops moving ---------- */
+function progress(id,steps,secs){const el=$(id);const bar=el.querySelector('i'),pl=el.querySelector('.pl');el.hidden=false;el.classList.remove('done');
+  const t0=Date.now();let stop=false;const tick=()=>{if(stop)return;const t=(Date.now()-t0)/1000;const f=1-Math.exp(-t/(secs*.55));
+    bar.style.width=Math.min(96,4+f*92).toFixed(1)+'%';const k=Math.min(steps.length-1,Math.floor(f*steps.length*1.05));
+    pl.textContent=steps[k]+'  '+Math.round(Math.min(96,4+f*92))+'%'+(t>secs*1.6?' · още малко, моля 🙏':'');setTimeout(tick,400)};tick();
+  return{done(msg){stop=true;bar.style.width='100%';el.classList.add('done');pl.textContent=msg||'✅ Готово!';setTimeout(()=>{el.hidden=true},1800)},
+    fail(){stop=true;el.hidden=true}}}
+let ownFiles=[];
+function thumbList(box,arr,onChange){box.textContent='';arr.forEach((f,i)=>{const fg=document.createElement('figure');const im=document.createElement('img');im.alt='Снимка '+(i+1);im.src=URL.createObjectURL(f);
+  const cap=document.createElement('figcaption');cap.textContent=i+1;const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Махни снимка '+(i+1));x.textContent='×';x.onclick=()=>{arr.splice(i,1);onChange()};fg.append(im,cap,x);box.append(fg)})}
+function renderOwn(){thumbList($('ownThumbs'),ownFiles,renderOwn);$('ownGo').disabled=!ownFiles.length;$('ownGo').textContent=ownFiles.length?'Прочети задачите ✓ ('+ownFiles.length+(ownFiles.length===1?' снимка)':' снимки)'):'Прочети задачите ✓';
+  $('ownCamTxt').textContent=ownFiles.length?'Снимай още една':'Снимай страница'}
+async function addOwn(e){for(const f of e.target.files){if(ownFiles.length>=8){toast('📚','Стига толкова – до 8 снимки наведнъж.');break}ownFiles.push(await shrink(f))}e.target.value='';renderOwn()}
+$('ownCam').onchange=addOwn;$('ownGal').onchange=addOwn;
+$('ownOpen').onclick=()=>{const st=$('ownStage');st.hidden=!st.hidden;if(!st.hidden)renderOwn()};
+$('ownCancel').onclick=()=>{ownFiles=[];renderOwn();$('ownStage').hidden=true};
+$('ownGo').onclick=async()=>{
+  const fl=ownFiles.slice(0,8);if(!fl.length||busy||!sample||!kid)return;
+  busy=true;const st=$('genStatus');st.textContent='';$('ownBox').hidden=true;
+  const pg=progress('genProg',['📤 Качвам '+fl.length+(fl.length===1?' снимка':' снимки')+'…','👀 Чета условията…','🧮 Решавам задачите…','📝 Подреждам ги…'],25+12*fl.length);
+  const k0=kid.id,s0=subj,P=plan();
+  try{const lim=await sample.limits();if(lim&&lim.images===false)throw{code:'no_images'};
+    const imgs=fl;
+    const pr=BOOK+'\nНа снимките има задачи по математика за '+pupil().w+' в 7. клас – от учителя, от учебника или от помагалото. Прочети ги внимателно и препиши условията точно, както са (с всички числа и данни; ако има чертеж, опиши го с думи в условието). Номерирай ги подред от 1; ако на снимката са с други номера, сложи оригиналния номер в началото на условието, напр. „(зад. 5) …“. Вземи до 10 задачи. Ако задачата е с избор между отговори А, Б, В, Г, сложи ги в options и kind „Избираем отговор“; иначе options е [] и kind е „Кратък отговор“ или „Задача с решение“ (long true, ако иска пълно решение). Реши всяка задача сам: answer – верният отговор (при избираем – буквата и отговора, напр. „Б) 12“), solution – решение стъпка по стъпка като в учебника. topic – темата накратко. Ако на снимките няма задачи по математика или не се четат, върни tasks [].\n'+RULES_M+'\n'+JSON_FMT;
+    const v=await sample.json(pr,{modelTier:'complex',images:imgs});
+    const tasks=cleanTasks(v,10);if(!tasks.length)throw{code:'no_tasks'};
+    const R=todayRounds();const main=R.find(d=>!d.bonus&&!d.round)||null;
+    let id,round=0;
+    if(!main)id=s0+'_'+T;
+    else if(!(main.results&&main.results.length))id=main._id;
+    else{const n=R.filter(d=>d.own).length+1;id=s0+'_'+T+'_t'+n;round=50+n}
+    const doc={subject:s0,date:T,round,bonus:false,own:true,week:weekIdx(P)+1,topic:('От учителя: '+String(v.topic||'')).slice(0,80),tasks,results:null,picks:{},chat:[],checks:0,updatedAt:new Date().toISOString()};
+    await db.doc(base()+'/'+k0+'/days/'+id).set(doc);
+    const arr=allDays[k0]||(allDays[k0]=[]);const i=arr.findIndex(d=>d._id===id);if(i>=0)arr[i]=Object.assign({_id:id},doc);else arr.unshift(Object.assign({_id:id},doc));
+    pg.done('✅ Готово!');ownFiles=[];$('ownStage').hidden=true;renderOwn();st.textContent='Готово – прочетох '+tasks.length+(tasks.length===1?' задача':' задачи')+'. Провери дали условията са точни.';busy=false;
+    if(kid&&kid.id===k0&&subj===s0){dayId=id;lastKey='';refreshKid();window.scrollTo({top:$('tasks').getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
+  }catch(e){pg.fail();st.textContent=e&&e.code==='no_tasks'?'Не успях да прочета задачи от снимките. Снимай по-отблизо и на светло.':e&&e.code==='no_images'?'Тук не могат да се пращат снимки. Отвори страницата в Claude на телефона или компютъра.':errMsg(e)}
+  busy=false;renderTasks()};
+
+async function shrink(f){try{const b=await createImageBitmap(f);const s=Math.min(1,1600/Math.max(b.width,b.height));const c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}catch(e){return f}}
+function renderThumbs(){thumbList($('thumbs'),files,renderThumbs);$('camTxt').textContent=files.length?'Снимай още една':'Снимай решението';updCheck()}
+async function addFiles(e){for(const f of e.target.files){if(files.length>=8){toast('📚','До 8 снимки наведнъж.');break}files.push(await shrink(f))}e.target.value='';renderThumbs()}
+$('file').onchange=addFiles;$('fileCam').onchange=addFiles;
+
+$('checkBtn').onclick=async()=>{
+  if(busy||!sample||!day||$('checkBtn').disabled)return;busy=true;updCheck();$('upBox').classList.add('working');
+  const before=kstats(kid);const prev={};(day.results||[]).forEach(r=>prev[r.n]=r);
+  const pk=picks();const unk=mcTasks().filter(t=>!prev[t.n]&&rightIdx(t)<0);const mcRes=mcTasks().filter(t=>!unk.includes(t)).map(t=>{if(prev[t.n])return prev[t.n];const ri=rightIdx(t),ch=pk[t.n];const okk=ch===ri;
+    return{n:t.n,status:ch==null?'липсва':okk?'вярно':'грешно',found:ch==null?'':t.options[ch],feedback:okk?'Браво, точно така!':'Верният отговор е '+(t.options[ri]||t.answer)+'.',explanation:t.solution||''}});
+  const rech=!!(day.results&&day.results.length);const wr=rech?fixTasks():wrTasks();let wrRes=[],summary='',weak='',pg=null;
+  const keep=rech?wrTasks().filter(t=>!wr.includes(t)).map(t=>prev[t.n]).filter(Boolean):[];
+  try{
+    const unkTxt=unk.length?'\nЗадачи с избираем отговор без известен верен отговор – реши ги сам и оцени избрания отговор: '+JSON.stringify(unk.map(t=>({n:t.n,избран:pk[t.n]!=null?t.options[pk[t.n]]:'няма'})))+'.':'';
+    if(wr.length||unk.length){$('checkStatus').textContent='';
+      pg=progress('checkProg',wr.length?['📤 Качвам '+files.length+(files.length===1?' снимка':' снимки')+'…','👀 Чета почерка ти…','🧮 Сравнявам с верните отговори…','✍️ Пиша обясненията…','⭐ Смятам звездите…']:['🧮 Решавам задачите…','✍️ Пиша обясненията…','⭐ Смятам звездите…'],wr.length?30+10*files.length:20);
+      const crit=subj==='math'?'провери хода на решението (за задачата с пълно решение – и обосновката). В обяснението подреди решението като в учебника на „Просвета“ („Решение:“, стъпки, „Отг.“)':'при свободните отговори провери и правописа и пунктуацията; при преразказа оцени: пълнота и последователност на съдържанието, спазена гледна точка (разказвач или герой), без излишни лични оценки, правопис, пунктуация и стил';
+      const p=ctx()+'\n\nТестовите задачи вече са проверени в приложението: '+JSON.stringify(mcRes.map(r=>({n:r.n,status:r.status})))+'.'+(day.tasks.some(t=>t.fromBook)?'\nЗадачите с fromBook са от помагалото и answer е от ключа на авторите – той е верният отговор. Ако answer е празен, реши задачата сам внимателно.':'')+unkTxt+(wr.length?'\nНа снимките са ръкописните решения от листа на задачи '+wr.map(t=>t.n).join(', ')+'.'+(rech?' Това е ПОПРАВКА: ученикът вече е видял обяснението и решава тези задачи наново. Провери новото решение; ако пак има грешка, обясни точно къде, без да повтаряш цялото решение.':''):'')+' Провери САМО задачи '+wr.concat(unk).map(t=>t.n).join(', ')+': прочети внимателно какво е написано, сравни с верния отговор и '+crit+'. Бъди справедлив: "вярно" само ако отговорът наистина е верен.\nЗа всяка от тези задачи дай: status – "вярно", "частично", "грешно" или "липсва" (ако няма отговор или не се чете); found – какъв е отговорът накратко; feedback – 1–3 изречения: какво е добре и къде точно е грешката; explanation – обяснение стъпка по стъпка с номерирани стъпки (ако е вярно – кратко).\nsummary – 2–3 изречения честна и окуражаваща обща оценка за всички задачи (и тестовите). weak – кои умения да повтори (кратко, или празно).\n'+rules()+'\nОтговори САМО с JSON: {"results":[{"n":'+wr.concat(unk)[0].n+',"status":"вярно","found":"…","feedback":"…","explanation":"…"}],"summary":"…","weak":"…"}';
+      const opts={modelTier:'complex'};if(files.length){const lim=await sample.limits();if(lim&&lim.images===false)throw{code:'no_images'}}if(files.length)opts.images=files;
+      const v=await sample.json(p,opts);
+      wrRes=(v&&v.results||[]).map(r=>({n:Number(r.n),status:String(r.status||'липсва'),found:String(r.found||''),feedback:String(r.feedback||''),explanation:String(r.explanation||'')})).filter(r=>wr.concat(unk).some(t=>t.n===r.n));
+      if(!wrRes.length)throw{message:'празен отговор'};
+      unk.forEach(t=>{const r=wrRes.find(x=>x.n===t.n);if(r)r.found=pk[t.n]!=null?t.options[pk[t.n]]:''});
+      wr.concat(unk).forEach(t=>{if(!wrRes.some(r=>r.n===t.n))wrRes.push({n:t.n,status:'липсва',found:'',feedback:'Не намерих тази задача на снимките.',explanation:t.solution||''})});
+      summary=String(v.summary||'');weak=String(v.weak||'');
+    }else{const g=mcRes.filter(r=>r.status==='вярно').length;summary=g===mcRes.length?'Всичко е вярно – отлично!':'Верни са '+g+' от '+mcRes.length+'. Виж обясненията при грешните.';
+      weak=mcRes.filter(r=>r.status!=='вярно').map(r=>{const t=day.tasks.find(x=>x.n===r.n);return t?t.text.slice(0,60):''}).filter(Boolean).join('; ')}
+    if(rech)wrRes.forEach(r=>{const p0=prev[r.n];if(p0&&p0.status!=='вярно'){r.fixed=true;r.tries=(p0.tries||1)+1;if(r.status==='липсва'&&p0.status!=='липсва'){Object.assign(r,p0,{fixed:false,feedback:'Не намерих поправката на снимките – снимай я пак.'})}}});
+    const results=mcRes.concat(keep,wrRes).sort((x,y)=>x.n-y.n);
+    const score=results.reduce((a,r)=>a+(r.status==='вярно'?1:r.status==='частично'?.5:0),0);
+    await save({results,summary,weak,score,total:day.tasks.length,checks:(day.checks||0)+1,checkedAt:new Date().toISOString()});
+    if(pg)pg.done('✅ Готово – ето резултата!');files=[];renderThumbs();$('checkStatus').textContent='';busy=false;lastKey='';refreshKid();
+    celebrate(before,kstats(kid));popSoon(9000);
+    $('sumBox').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){if(pg)pg.fail();$('checkStatus').textContent=e&&e.code==='no_images'?'Тук не могат да се пращат снимки. Отвори страницата в Claude на телефона или компютъра.':e&&e.code==='rate_limited'?'Твърде много заявки – опитай след малко.':'Не се получи проверката. Опитай пак или снимай по-ясно.'}
+  busy=false;$('upBox').classList.remove('working');updCheck()};
+
+$('askForm').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q||busy||!sample||!day)return;busy=true;$('askBtn').disabled=true;
+  const h=(day.chat||[]).slice(-12);const msgs=[{role:'user',content:ctx()+'\n\n'+rules()+' Отговаряй на въпросите кратко и разбираемо. Ако пита за задача, която още не е '+pupil().done+', дай подсказка, а не готовия отговор. Говори само за предмета и ученето.\nПървият въпрос идва след малко.'},{role:'assistant',content:'Добре, готов съм.'}].concat(h,[{role:'user',content:q}]);
+  const chat=(day.chat||[]).concat([{role:'user',content:q}]);day.chat=chat;renderChat();$('q').value='';
+  const c=document.createElement('div');c.className='msg cl';c.textContent='…';$('chat').append(c);
+  try{const r=await sample(msgs,{cache:false,onText:({text})=>{c.textContent=text}});await save({chat:chat.concat([{role:'assistant',content:r.text}]).slice(-40)});renderChat();voiceUI()}
+  catch(err){c.textContent=err&&err.code==='rate_limited'?'Твърде много въпроси наведнъж – изчакай малко.':'Не успях да отговоря. Опитай пак.'}
+  busy=false;$('askBtn').disabled=false;voiceUI()};
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('askForm').requestSubmit()}});
+/* ---------- voice: speak the question, typing is the fallback ---------- */
+let typing=false,dictBuf='',micMsg='';
+function voiceUI(){const on=!!dict&&!typing;$('voiceBox').hidden=!on;$('askForm').hidden=on;$('kbdHint').hidden=!!dict||!sample;
+  if(!on)return;const st=dict.active();const b=$('micBtn');b.classList.toggle('on',st);b.disabled=!st&&(busy||!day);
+  $('micTxt').textContent=st?'Готово – прати ✓':busy?'Мисля… 🤔':'Натисни и кажи въпроса';if(!st)$('liveTxt').textContent=micMsg}
+function micOff(msg){micMsg='';typing=true;voiceUI();if(msg)toast('⌨️',msg);$('q').focus()}
+function initVoice(){if(!dict){voiceUI();return}
+  dict.onFinal(({text})=>{dictBuf=(dictBuf+text).replace(/^\s+/,'');$('liveTxt').textContent=dictBuf});
+  dict.onPartial(({text})=>{if(dict.active())$('liveTxt').textContent=(dictBuf+(text?' '+text:'')).trim()||'Слушам… 👂'});
+  dict.onState(({state,reason})=>{if(state==='listening'&&!dictBuf)$('liveTxt').textContent='Слушам… 👂';
+    if(state==='idle'){const q=dictBuf.trim();dictBuf='';
+      if(reason==='not_granted')return micOff('Микрофонът е спрян – пиши въпроса.');
+      if(reason==='unavailable')return micOff('Тук не мога да слушам – пиши въпроса.');
+      micMsg=reason==='rate_limited'?'Микрофонът е зает – опитай пак след малко.':reason==='upstream_error'?'Не те чух добре 😅 Опитай пак.':(!q&&(reason==='stopped'||reason==='viewer_stopped'))?'Не чух нищо 🙉 Опитай пак.':'';
+      if(q&&(reason==='stopped'||reason==='viewer_stopped'||reason==='time_limit')){micMsg='';$('q').value=q;voiceUI();$('askForm').requestSubmit();return}
+      voiceUI()}else voiceUI()});
+  $('micBtn').onclick=()=>{if(dict.active()){dict.stop().catch(()=>{});return}
+    if(busy||!day)return;dictBuf='';micMsg='';
+    dict.start({language:'bg'}).catch(e=>{const c=e&&e.code;if(c==='not_granted')micOff('Микрофонът не е разрешен – пиши въпроса.');else if(c==='unavailable')micOff('Тук не мога да слушам – пиши въпроса.');else if(c==='dismissed'){micMsg='Натисни пак и разреши микрофона 🎤';voiceUI()}});voiceUI()};
+  $('typeBtn').onclick=()=>micOff('');voiceUI()}
+
+/* ---------- celebration ---------- */
+let toastT=null;
+
+/* ---------- закачки: a speech bubble that teases (kind, never mean) ---------- */
+const g=(f,m)=>kid&&kid.g==='m'?m:f;
+const pickOne=(arr,seed)=>{let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))|0;return arr[Math.abs(h)%arr.length]};
+let vibeHold=0,vibeLast='';
+function setVibe(t,hold){const v=$('vibe');if(!v||!t)return;if(hold)vibeHold=Date.now()+hold;if(v.textContent===t)return;v.textContent=t;v.classList.remove('pop');void v.offsetWidth;v.classList.add('pop')}
+function vibeNow(){
+  if(!kid||Date.now()<vibeHold)return;
+  const s=kstats(kid),h=new Date().getHours(),n=kid.name,left=Math.max(0,Math.round((pd(examDate())-today0)/864e5));
+  const R=todayRounds(),done=R.some(d=>d.results&&d.results.length),has=R.some(d=>d.tasks&&d.tasks.length);
+  const best=R.filter(d=>d.results&&d.results.length).map(d=>d.total?d.score/d.total:0).reduce((a,b)=>Math.max(a,b),-1);
+  let L;
+  if(done&&best>=.99)L=['Всичко вярно. Окей, '+n+', сега вече се хвалиш 😎','Пълен резултат. Учителите да внимават, идва конкуренция 🔥','Перфектно. Някой да провери дали не си '+g('вселила','вселил')+' калкулатор 🤖'];
+  else if(done&&best>=.6)L=['Добре се справи! Още малко и ще е без грешка 💪','Солидно. Грешките са просто бонус нива 🎮','Не е перфектно, но е стилно. Бонус задачите чакат ⭐'];
+  else if(done)L=['Ауч. Добре че е тренировка, а не НВО-то 😅','Грешките днес = точки през юни. Виж обясненията 👀','Трудничко беше. Затова сме тук – утре ще е по-лесно 🧠'];
+  else if(has)L=['Задачите са тук. Те няма да се решат сами – проверих 🙃','Хайде, '+n+'. Само ти и листът. И малко кафе… шегувам се, сок 🧃','Първата задача е най-трудна. Не защото е трудна, а защото е първа 😏','Телефонът долу, химикалката горе ✍️'];
+  else if(h<12)L=['Добро утро, '+n+'! Мозъкът е зареден на 100% ☀️','Сутрешни задачи = супер сила. Научно доказано (от мен) 🧪'];
+  else if(h>=21)L=['Нощна смяна? Респект. Но и сънят носи точки 😴','Една бърза задача и лягаш. Сделка? 🌙'];
+  else L=['Ей, '+n+'! Задачите за днес чакат да ги поискаш 👇','Звездите не падат от небето. Е, тук падат – за верни задачи ⭐','Да видим какво можеш днес 😏'];
+  const extra=[];
+  if(s.streak>=3)extra.push('🔥 '+s.streak+' поредни дни! Не ми я прекъсвай сега 😤');
+  else if(s.streak===0&&!done)extra.push('Серията ти е 0 дни. Хайде да я съживим 💀→🔥');
+  if(left<=30&&left>0)extra.push('До изпита: '+left+' дни. Не че броим… ама броим 👀');
+  if(s.stars>=150)extra.push('Имаш '+s.stars+' ⭐. Магазинът за награди те гледа 🛍️');
+  const pool=L.concat(done?[]:extra);
+  const t=pickOne(pool,T+kid.id+subj+(done?'d':has?'h':'e')+R.length);
+  if(t!==vibeLast){vibeLast=t;setVibe(t)}
+}
+const PICK_QUIPS=['Записах. Можеш да смениш, не съм строг 😌','Хм, смел избор 👀','Отбелязано ✔️','Финален отговор? Шегувам се, тук няма Стани богат 😄','Окей, давай нататък ➡️'];
+const HYPE=['Продължавай така!','Машина! 🤖','Кой е този гений? 🧠','Това беше чисто 💅','Учебникът ти ръкопляска 👏'];
+function toast(big,small){const t=$('toast');t.textContent='';const b=document.createElement('b');b.textContent=big;const s=document.createElement('div');s.textContent=small;t.append(b,s);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
+function sparks(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<18;i++){const s=document.createElement('span');s.className='spark';s.textContent=['⭐','✨','🌟'][i%3];s.style.left=(innerWidth/2)+'px';s.style.top=(innerHeight-80)+'px';const a=Math.random()*Math.PI;s.style.setProperty('--dx',(Math.cos(a)*240*(Math.random()+.4))+'px');s.style.setProperty('--dy',(-Math.sin(a)*320*(Math.random()+.4))+'px');document.body.append(s);setTimeout(()=>s.remove(),1500)}}
+function celebrate(a,b){
+  const gain=b.xp-a.xp;const nb=b.badges.filter(x=>!a.badges.includes(x)).map(id=>BADGES.find(z=>z[0]===id));
+  const lines=[];if(b.lv.n>a.lv.n)lines.push('Ново ниво: '+b.lv.n+' · '+b.lv.name+'!');
+  if(b.streak>a.streak&&b.streak>1)lines.push('🔥 '+b.streak+' поредни дни');
+  nb.forEach(x=>lines.push('Нова значка: '+x[1]+' '+x[2]));
+  if(gain>0||lines.length){vibeHold=0;vibeLast='';toast(gain>0?'+'+gain+' ⭐':'Браво!',lines.join(' · ')||pickOne(HYPE,Date.now()));if(gain>0)sparks()}
+}
+
+/* ---------- progress + rewards ---------- */
+function renderHist(s){
+  const P=plan(),wi=weekIdx(P);
+  const rows=subjDocs().filter(d=>d.results&&d.results.length);
+  const tb=$('hist');tb.textContent='';
+  if(!rows.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=5;td.className='note';td.textContent='Още няма проверени задачи.';tr.append(td);tb.append(tr)}
+  rows.forEach(d=>{const tr=document.createElement('tr');[fmt(d.date)+(d.bonus?' · бонус':''),d.topic,d.score+' / '+d.total,'+'+dayXP(d),d.weak||'—'].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2||i===3)td.className='num';tr.append(td)});tb.append(tr)});
+  const sc=rows.reduce((a,d)=>a+d.score,0),tt=rows.reduce((a,d)=>a+d.total,0);
+  const k=[[tt?Math.round(sc/tt*100)+'%':'—','верни задачи ('+(subj==='math'?'математика':'БЕЛ')+')'],[s.correct[subj]||0,'верни задачи общо'],[s.maxStreak,'най-дълга серия дни'],[(wi+1)+' / '+P.length,'седмица от плана']];
+  $('kpis').textContent='';k.forEach(([b,t])=>{const d=document.createElement('div');d.className='kpi';const x=document.createElement('b');x.textContent=b;const y=document.createElement('span');y.textContent=t;d.append(x,y);$('kpis').append(d)});
+  const w=$('week');w.textContent='';const dow=(today0.getDay()+6)%7;const mon=addD(T,-dow);
+  ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].forEach((n,i)=>{const dt=addD(mon,i);const c=document.createElement('div');const on=s.dates.has(dt);c.className=(on?'on':'')+(dt===T?' today':'');const b=document.createElement('b');b.textContent=on?'⭐':'·';c.append(b,document.createTextNode(n));w.append(c)});
+}
+function renderRew(s){
+  $('bankN').textContent=s.stars;$('bankSub').textContent='Събрани общо: '+s.xp+' · похарчени и чакащи: '+s.spent;
+  const shop=$('shop');shop.textContent='';
+  rewards().forEach(r=>{const c=document.createElement('div');c.className='rew';
+    const e=document.createElement('span');e.className='e';e.textContent=r.e;const n=document.createElement('b');n.textContent=r.name;
+    const cost=document.createElement('span');cost.className='c';cost.textContent=r.cost+' ⭐';
+    const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.min(100,Math.round(s.stars/r.cost*100))+'%';bar.append(i);
+    const btn=document.createElement('button');btn.className='btn small gold';btn.textContent=s.stars>=r.cost?'Искам това':'Още '+(r.cost-s.stars)+' ⭐';btn.disabled=s.stars<r.cost;
+    btn.onclick=()=>claim(r);c.append(e,n,cost,bar,btn);shop.append(c)});
+  const cl=$('claims');cl.textContent='';
+  (kid.claims||[]).slice().reverse().slice(0,10).forEach(c=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=c.e+' '+c.name+' · '+c.cost+' ⭐';const b=document.createElement('span');b.className='note';b.textContent={pending:'⏳ чака одобрение',approved:'✅ одобрена',declined:'↩️ отказана, звездите са върнати'}[c.status]||c.status;li.append(a,b);cl.append(li)});
+  const bg=$('badges');bg.textContent='';
+  BADGES.forEach(b=>{const got=s.badges.includes(b[0]);const d=document.createElement('div');d.className='badge'+(got?' got':'');const e=document.createElement('div');e.className='e';e.textContent=b[1];const n=document.createElement('b');n.textContent=b[2];const t=document.createElement('span');t.textContent=b[3];d.append(e,n,t);bg.append(d)});
+}
+async function claim(r){
+  const s=kstats(kid);if(s.stars<r.cost)return;
+  if(!await ask('Да поискам ли „'+r.name+'“?',r.cost+' ⭐ · Родителят трябва да я одобри.'))return;
+  const claims=(kid.claims||[]).concat([{id:'c'+Date.now().toString(36),rid:r.id,e:r.e,name:r.name,cost:r.cost,at:new Date().toISOString(),status:'pending'}]);
+  try{await db.doc(base()+'/'+kid.id).update({claims});kid.claims=claims;refreshKid();toast('🎁','Поискано! Кажи на родителя да одобри.')}catch(e){toast('⚠️','Не успях да запиша.')}
+}
+
+/* ---------- pop-ups: teases, quick quiz (bonus stars), difficulty 1–10, feedback ---------- */
+const QUIZ={math:[
+['m1','(a + b)² = ?',['a² + b²','a² + 2ab + b²','a² + ab + b²','2a + 2b'],1,'Квадрат на сбор: първото на квадрат + удвоеното произведение + второто на квадрат.'],
+['m2','(a − b)² = ?',['a² − b²','a² − 2ab − b²','a² − 2ab + b²','a² + b²'],2,'Средният член е −2ab, а последният е +b² (квадратът винаги е положителен).'],
+['m3','a² − b² = ?',['(a − b)²','(a − b)(a + b)','(a + b)²','a(a − b)'],1,'Разлика на квадрати = (a − b)(a + b). Супер за разлагане!'],
+['m4','Как разлагаш x² − 9?',['(x − 3)²','(x − 9)(x + 1)','(x − 3)(x + 3)','x(x − 9)'],2,'9 = 3², значи разлика на квадрати: (x − 3)(x + 3).'],
+['m5','(a + b)³ = ?',['a³ + b³','a³ + 3a²b + 3ab² + b³','a³ + 3ab + b³','a³ + 2ab + b³'],1,'Куб на сбор има 4 члена с коефициенти 1, 3, 3, 1.'],
+['m6','a³ − b³ = ?',['(a − b)(a² + ab + b²)','(a − b)³','(a − b)(a² − ab + b²)','(a + b)(a² − b²)'],0,'Разлика на кубове: (a − b)(a² + ab + b²) – във втората скоба знакът е +.'],
+['m7','aᵐ · aⁿ = ?',['aᵐⁿ','aᵐ⁺ⁿ','aᵐ⁻ⁿ','2aᵐ⁺ⁿ'],1,'При умножение на степени с еднаква основа показателите се събират.'],
+['m8','(aᵐ)ⁿ = ?',['aᵐ⁺ⁿ','aᵐⁿ','aⁿ⁻ᵐ','mⁿ·a'],1,'Степен на степен – показателите се умножават.'],
+['m9','Колко е a⁰ (a ≠ 0)?',['0','a','1','няма смисъл'],2,'Всяко число, различно от 0, на степен 0 е 1.'],
+['m10','|x| = 5. Колко решения има?',['едно: 5','две: 5 и −5','нито едно','безброй'],1,'Модулът е разстояние до 0 – и 5, и −5 са на разстояние 5.'],
+['m11','|x| = −3. Какво правиш?',['x = 3','x = −3','няма решение','x = ±3'],2,'Модулът никога не е отрицателен – уравнението няма решение.'],
+['m12','Умножаваш неравенство по отрицателно число. Какво става?',['нищо','знакът се обръща','става уравнение','делиш на 2'],1,'При умножение или деление с отрицателно число < става > и обратно.'],
+['m13','Уравнение с дроби. Първа стъпка?',['махам скобите','умножавам по общия знаменател','деля на x','събирам числителите'],1,'Умножи ВСИЧКИ членове по общия знаменател – и дробите изчезват.'],
+['m14','0 · x = 7. Колко решения?',['едно','нито едно','безброй','x = 7'],1,'0 по каквото и да е е 0, никога 7 – няма решение.'],
+['m15','0 · x = 0. Колко решения?',['едно','нито едно','безброй','x = 0'],2,'Всяко число е решение – безброй много.'],
+['m16','Сборът от ъглите в триъгълник е…',['90°','180°','270°','360°'],1,'Винаги 180°. В четириъгълник е 360°.'],
+['m17','Външният ъгъл на триъгълник е равен на…',['180°','сбора на двата несъседни вътрешни ъгъла','съседния вътрешен ъгъл','90°'],1,'Външен ъгъл = сбор на двата вътрешни, които не са до него.'],
+['m18','Лице на триъгълник = ?',['a · hₐ','a · hₐ / 2','a + b + c','a² / 2'],1,'Страна по височината към нея, делено на 2.'],
+['m19','Лице на трапец = ?',['a · b · h','(a + b) · h / 2','(a − b) · h','a · h'],1,'Полусборът на основите по височината.'],
+['m20','В правоъгълен триъгълник катетът срещу ъгъл 30° е…',['равен на хипотенузата','половината от хипотенузата','двойно по-дълъг от другия катет','√2 пъти катета'],1,'Катет срещу 30° = половината от хипотенузата. Класика на НВО!'],
+['m21','Медианата към хипотенузата в правоъгълен триъгълник е…',['равна на катета','половината от хипотенузата','равна на хипотенузата','височина'],1,'Тя е половината от хипотенузата.'],
+['m22','В равнобедрен триъгълник ъглополовящата към основата е и…',['само медиана','медиана и височина','само височина','нищо друго'],1,'Тя е едновременно ъглополовяща, медиана и височина.'],
+['m23','Обем на куб с ръб a?',['6a²','a³','3a','a²'],1,'a · a · a = a³. Повърхнината е 6a².'],
+['m24','Пропорция a : b = c : d. Кое е вярно?',['a · c = b · d','a · d = b · c','a + d = b + c','a = c'],1,'Произведението на крайните = произведението на средните.'],
+['m25','15% от 200 = ?',['15','30','20','150'],1,'200 · 0,15 = 30.'],
+['m26','Вероятност на събитие = ?',['всички / благоприятни','благоприятни / всички възможни','благоприятни − всички','винаги 1/2'],1,'Брой благоприятни случаи делено на броя на всички равновъзможни.'],
+['m27','Средно аритметично на 4, 6 и 11?',['6','7','21','5'],1,'(4 + 6 + 11) : 3 = 21 : 3 = 7.'],
+['m28','x² − 6x + 9 = ?',['(x − 3)²','(x + 3)²','(x − 9)(x + 1)','(x − 3)(x + 3)'],0,'9 = 3² и 6x = 2·x·3 → квадрат на разлика (x − 3)².']
+],bel:[
+['b1','На кой въпрос отговаря подлогът?',['Какво прави?','Кой? Какво?','Кога?','Какъв?'],1,'Подлогът е за кого или какво се говори – Кой? Какво?'],
+['b2','Какво е сложно съставно изречение?',['две главни изречения','главно и поне едно подчинено','едно просто изречение','изречение без глагол'],1,'Има главно и подчинено изречение (с подчинителен съюз или съюзна дума).'],
+['b3','„Който“ обикновено въвежда…',['обстоятелствено подчинено','определително подчинено','подложно подчинено','главно изречение'],1,'„който, която, което“ въвеждат определително подчинено изречение.'],
+['b4','Пълен член се пише при съществително от мъжки род, ед. ч., когато то е…',['пряко допълнение','подлог или сказуемно определение','след предлог','обръщение'],1,'Проверка: замени с „той“ – ако става, е пълен член.'],
+['b5','Приписване на човешки качества на предмет или животно е…',['епитет','олицетворение','сравнение','хипербола'],1,'„Вятърът плаче“ – олицетворение.'],
+['b6','Художествено определение („тъмна гора“) е…',['метафора','епитет','антитеза','инверсия'],1,'Епитетът описва образно – отговаря на „какъв?“.'],
+['b7','Кои думи издават сравнение?',['и, но, а','като, сякаш, подобно на','че, защото','който, която'],1,'Сравнението има сравнителна дума: като, сякаш, подобно на.'],
+['b8','Преувеличение е…',['хипербола','литота','епитет','метафора'],0,'„Чакам те от сто години“ – хипербола.'],
+['b9','Противопоставяне на образи и идеи е…',['антитеза','градация','олицетворение','алегория'],0,'Антитеза – като светло/тъмно, живот/смърт.'],
+['b10','Кой е авторът на „Опълченците на Шипка“?',['Христо Ботев','Иван Вазов','Пейо Яворов','Елин Пелин'],1,'Одата е от цикъла „Епопея на забравените“ на Вазов.'],
+['b11','Кой е авторът на „Хайдути“?',['Иван Вазов','Христо Ботев','Йордан Йовков','Пенчо Славейков'],1,'Поемата „Хайдути“ е на Ботев.'],
+['b12','Кой е авторът на „По жицата“?',['Елин Пелин','Йордан Йовков','Иван Вазов','Христо Ботев'],1,'Разказът е на Йовков – за Гунчо и бялата лястовица.'],
+['b13','Кой е авторът на „Косачи“?',['Елин Пелин','Йордан Йовков','Алеко Константинов','Пейо Яворов'],0,'„Косачи“ е разказ на Елин Пелин.'],
+['b14','Кой е авторът на „Неразделни“?',['Пенчо Славейков','Христо Ботев','Иван Вазов','Пейо Яворов'],0,'„Неразделни“ – Пенчо Славейков, за Калина и Иво.'],
+['b15','При подробен преразказ от неутрален разказвач пишеш…',['в 1 лице с мнението си','в 3 лице, без лични оценки','само диалози','в бъдеще време'],1,'3 лице, хронологично, без „аз мисля“.'],
+['b16','Обособена част в изречението се отделя със…',['тире само отпред','запетаи','двоеточие','нищо'],1,'Обособените части се отделят със запетаи от двете страни.'],
+['b17','Обръщението се отделя със…',['запетая','точка','кавички','скоби'],0,'„Мило, ела!“ – обръщението се отделя със запетая.'],
+['b18','Деепричастието завършва на…',['-ащ, -ящ','-йки','-л','-н, -т'],1,'Четейки, пишейки – деепричастие на -йки.'],
+['b19','Непряка реч от: „Ще дойда“ – каза той.',['Той каза: ще дойда.','Той каза, че ще дойде.','Той каза, че ще дойда.','Ще дойде, каза той.'],1,'Сменяме лицето (дойда → дойде) и въвеждаме с „че“.'],
+['b20','„Не“ с глаголи се пише…',['слято','разделно','с тире','зависи от времето'],1,'„Не знам“, „не искам“ – винаги разделно.'],
+['b21','Причинно подчинено изречение се въвежда с…',['ако','защото, понеже','който','когато'],1,'Отговаря на „Защо?“ – защото, понеже, тъй като.'],
+['b22','Условно подчинено изречение се въвежда с…',['ако','че','който','където'],0,'„Ако“ въвежда условие.'],
+['b23','Въпрос, на който не се очаква отговор, е…',['риторичен въпрос','обръщение','възклицание','инверсия'],0,'Риторичният въпрос въздейства, без да чака отговор.'],
+['b24','Пряко допълнение отговаря на…',['Кого? Какво?','На кого?','Къде?','Какъв?'],0,'Пряко допълнение – Кого? Какво? (без предлог).']
+]};
+const TEASE=['👀 Виждам те как скролваш… задачите няма да се решат сами 😏','🧃 Глътка вода? Мозъкът ти е ~75% вода и иска още.','🦉 Съветът на совата: снимай на светло, иначе чета драсканици.','📵 Телефонът може да почака 10 минути. Звездите – не.','🚀 Още малко и ще ме изпревариш по математика.','🍫 Една задача = едно парче шоколад (уговори се с родителя 😉).','🤫 Таен факт: който си поправя грешките, взима НВО-то.','🎧 Пусни си любимата песен тихичко и давай.','😴 Прозяваш ли се? 10 клякания и обратно.','🧠 Мозъкът расте, когато грешиш и поправяш. Сериозно.','🐌 Бавно, но сигурно – и охлювът стига до 100 точки.','🎯 Целта е ясна. Ти си по-близо, отколкото мислиш.'];
+const FB_OPTS=[['👍','Всичко е супер'],['🐢','Бавно зарежда'],['😴','Скучни задачи'],['🤯','Много трудни'],['🥱','Много лесни'],['😕','Не разбирам обясненията'],['💡','Имам идея']];
+let popAt=0,popOn=false,popFor='',popT=null;
+const qzOf=k=>{const q=(k&&k.qz)||{};return{xp:+q.xp||0,day:q.day||'',n:q.day===T?(+q.n||0):0,seen:Array.isArray(q.seen)?q.seen:[]}};
+async function qzSave(patch){if(!kid)return;const q=Object.assign(qzOf(kid),patch,{day:T});kid.qz=q;try{await db.doc(base()+'/'+kid.id).update({qz:q})}catch(e){}refreshKid()}
+function popSoon(ms){popAt=Math.min(popAt||Infinity,Date.now()+(ms||8000))}
+function popClose(){const p=$('pop');p.classList.remove('on');popOn=false;clearTimeout(popT);popAt=Date.now()+(150+Math.random()*120)*1000;setTimeout(()=>{if(!popOn)p.hidden=true},300)}
+function popShow(head,build){const p=$('pop');$('popH').textContent=head;const b=$('popB');b.textContent='';build(b);p.hidden=false;void p.offsetWidth;p.classList.add('on');popOn=true;clearTimeout(popT)}
+function btn(t,cls,fn){const x=document.createElement('button');x.type='button';x.className=cls||'';x.textContent=t;x.onclick=fn;return x}
+function para(t,cls){const x=document.createElement('p');if(cls)x.className=cls;x.textContent=t;return x}
+const needDiff=()=>{const ds=(allDays[kid.id]||[]).filter(d=>d.date===T&&d.results&&d.results.length&&d.diff==null&&!d.bonus);return ds[0]||null};
+const fbDue=()=>{const last=+localStorage.getItem('nvoFb_'+kid.id)||0;return Date.now()-last>3*864e5&&(allDays[kid.id]||[]).some(d=>d.results&&d.results.length)};
+function popTick(){if(!kid||popOn||$('kidView').hidden||document.visibilityState!=='visible'||busy||document.querySelector('dialog[open]')||(dict&&dict.active()))return;
+  if(popFor!==kid.id){popFor=kid.id;popAt=Date.now()+40000;return}
+  if(Date.now()<popAt)return;
+  const dd=needDiff();if(dd)return popDiff(dd);
+  if(fbDue()&&Math.random()<.5)return popFeedback();
+  if(sample&&cntGet('nvoDare')<1&&Math.random()<.3)return popDare();
+  if(cntGet('nvoLex')<3&&Math.random()<.35)return popLex();
+  const q=qzOf(kid);if(q.n<6&&Math.random()<.75)return popQuiz();
+  popTease()}
+setInterval(popTick,5000);$('popX').onclick=popClose;
+function popTease(){popShow('😜 Закачка',b=>{b.append(para(pickOne(TEASE,Date.now())));b.append(btn('Ок 😄','btn small',popClose))});popT=setTimeout(popClose,9000)}
+function popQuiz(){const q=qzOf(kid);const bank=QUIZ[subj]||QUIZ.math;let pool=bank.filter(x=>!q.seen.includes(x[0]));if(!pool.length)pool=bank;
+  const it=pool[Math.floor(Math.random()*pool.length)];const prize=q.n<5;
+  popShow('🧠 Бърз въпрос'+(prize?' · +3 ⭐':''),b=>{b.append(para(it[1],'pq'));const ol=document.createElement('div');ol.className='popopts';
+    it[2].forEach((o,i)=>ol.append(btn(o,'',async()=>{ol.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=i===it[3];ol.children[it[3]].classList.add('right');if(!ok)ol.children[i].classList.add('wrong');
+      b.append(para((ok?(prize?'🔥 Точно! +3 ⭐ ':'🔥 Точно! '):'😬 Почти! ')+it[4],'pwhy'));b.append(btn(ok?'Супер 😎':'Ясно 👍','btn small',popClose));
+      await qzSave({n:q.n+1,xp:q.xp+(ok&&prize?3:0),seen:q.seen.concat(it[0]).slice(-40)});if(ok&&prize)toast('+3 ⭐','Бърз въпрос – браво!')})));
+    b.append(ol);b.append(btn('Не сега','linkish',popClose))})}
+function popDiff(d){const nm=d.own?'задачите от учителя':d.book?'задачите от помагалото':'днешните задачи';
+  popShow('📊 Колко трудно беше?',b=>{b.append(para('Колко трудни бяха '+nm+' ('+(d.subject==='math'?'математика':'БЕЛ')+')? 1 = лесни, 10 = ужас 🤯','pq'));
+    const g=document.createElement('div');g.className='diffs';for(let n=1;n<=10;n++){const x=btn(String(n),'d'+n,async()=>{g.querySelectorAll('button').forEach(y=>y.disabled=true);x.classList.add('sel');
+      try{await db.doc(base()+'/'+kid.id+'/days/'+d._id).update({diff:n});d.diff=n}catch(e){}
+      b.append(para(n<=3?'😎 Лесна работа! Следващите ще са малко по-хапливи.':n<=6?'👌 Точно на място. Продължаваме така.':n<=8?'💪 Трудничко, но се справяш. Ще добавям повече подсказки.':'🤗 Разбрах – ще ги направя по-леки и с повече обяснения. Питай ме в „Попитай“!','pwhy'));
+      b.append(btn('Благодаря 🙌','btn small',popClose))});x.style.setProperty('--h',String(120-n*12));g.append(x)}
+    b.append(g);const l=document.createElement('div');l.className='diffl';l.append(para('😎 лесно'),para('🤯 много трудно'));b.append(l);b.append(btn('Не сега','linkish',()=>{d.diff=0;popClose()}))})}
+function popFeedback(){localStorage.setItem('nvoFb_'+kid.id,String(Date.now()));
+  popShow('💬 Помогни ми да стана по-добро',b=>{b.append(para('Какво мислиш за приложението? Избери едно или напиши – ще го пратя на родителя ти и ще го подобрим. +5 ⭐ за мнението!','pq'));
+    const g=document.createElement('div');g.className='fbopts';let pick='';
+    const ta=document.createElement('textarea');ta.rows=2;ta.placeholder='Напиши какво да променим (по желание)…';ta.maxLength=500;
+    const send=btn('Изпрати ✓','btn small',async()=>{const txt=ta.value.trim();if(!pick&&!txt){ta.focus();return}send.disabled=true;
+      try{await db.doc(base()+'/fb_'+Date.now().toString(36)).set({type:'feedback',kid:kid.id,name:kid.name,pick,text:txt,subject:subj,at:new Date().toISOString()})}catch(e){}
+      const q=qzOf(kid);await qzSave({xp:q.xp+5});b.textContent='';b.append(para('🙏 Благодаря! +5 ⭐ Ще го имаме предвид.','pwhy'));b.append(btn('Готово','btn small',popClose));toast('+5 ⭐','Благодаря за мнението!')});
+    FB_OPTS.forEach(o=>{const x=btn(o[0]+' '+o[1],'',()=>{pick=o[1];g.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x));if(o[1]==='Имам идея')ta.focus()});x.setAttribute('aria-pressed','false');g.append(x)});
+    b.append(g,ta);const r=document.createElement('div');r.className='prow';r.append(send,btn('Не сега','linkish',popClose));b.append(r)})}
+const DARES=[
+ ['room','🛏️ Проверка на стаята!','Снимай ми стаята си – да видим колко е подредена 😏 (без хора на снимката)','стаята ѝ. Оцени подредеността от 1 до 10 закачливо и дай един мъничък, забавен съвет за подреждане'],
+ ['desk','📚 Бюрото на шампиона','Покажи ми бюрото си! Подредено ли е за учене? 🤔','бюрото ѝ за учене. Оцени го закачливо от 1 до 10 и дай един бърз съвет как да е по-удобно за учене'],
+ ['outfit','👟 Аутфит на деня','Какъв е аутфитът ти днес? Снимай дрехите (може и без лице) 😎','днешния ѝ аутфит. Коментирай само дрехите – цветове, стил, комбинация – весело и с комплимент'],
+ ['nails','💅 Проверка на ноктите','Покажи ми ноктите! Хубави ли са, изрязани ли са? 👀','ноктите ѝ. Коментирай закачливо дали са подредени/изрязани и лака, ако има – с комплимент и максимум един мил съвет'],
+ ['makeup','💄 Визия на деня','Сложила ли си нещо днес – грим, лак, фиба? Покажи само детайла 😉','детайл от визията ѝ (грим, лак, аксесоар). Коментирай само самия детайл, весело и с комплимент'],
+ ['snack','🍎 Какво хапваш?','Снимай какво хапваш, докато учиш 😋','закуската ѝ, докато учи. Коментирай закачливо и дай един бърз съвет за „храна за мозъка“'],
+ ['view','🪟 Гледката от прозореца','Покажи ми какво се вижда от прозореца ти 🌤️','гледката от прозореца ѝ. Кажи нещо весело и свържи го с ученето или почивката'],
+ ['fav','🧸 Любимото нещо','Покажи ми любимата си вещ в стаята 🧸','любимата ѝ вещ. Познай закачливо какво е и кажи нещо мило']];
+const LEX=[
+ ['Любим предмет в училище?',['Математика 🔢','БЕЛ 📖','Английски 🇬🇧','Физическо ⚽','Изобразително 🎨','Друг']],
+ ['Най-нелюбимият предмет (честно 🤫)?',['Математика','БЕЛ','История','Химия','Никой 😇']],
+ ['Кой вкъщи готви най-вкусно?',['Мама 👩‍🍳','Тате 👨‍🍳','Баба 👵','Аз 😎']],
+ ['Кой е най-големият шегаджия в семейството?',['Мама','Тате','Аз 😜','Брат/сестра','Кучето/котката 🐾']],
+ ['Кой е най-подреденият вкъщи?',['Мама','Тате','Аз (сериозно!)','Никой 😂']],
+ ['Какво искаш да станеш като пораснеш?',['Лекар 🩺','Архитект 📐','Програмист 💻','Дизайнер 🎨','Още не знам 🤷‍♀️']],
+ ['Ако имаш суперсила, коя ще е?',['Невидимост 👻','Летене 🕊️','Телепортация ✨','Четене на мисли 🧠','Спиране на времето ⏸️']],
+ ['Любимо време на годината?',['Пролет 🌸','Лято ☀️','Есен 🍂','Зима ❄️']],
+ ['Къде би отишла на пътешествие?',['Париж 🗼','Япония 🗾','Лондон 💂','Гърция 🏝️','Ню Йорк 🗽']],
+ ['Котки или кучета?',['Котки 🐱','Кучета 🐶','И двете 😍','Хамстери 🐹']],
+ ['Любима храна?',['Пица 🍕','Паста 🍝','Суши 🍣','Палачинки 🥞','Мамината манджа 🍲']],
+ ['Сутрин си…',['Ранобудна 🐓','Зомби до 10 ч. 🧟‍♀️','Зависи от закуската 🥐']],
+ ['Какво те разсмива най-много?',['Мемета 😂','Приятелките ми','Тате 🙃','Клипчета с животни 🐶']],
+ ['Най-хубавото нещо в училище?',['Приятелите 👯‍♀️','Междучасията 🕺','Някой учител 👩‍🏫','Ваканциите 😂']],
+ ['Ако имаш един свободен ден без телефон, какво ще правиш?',['Спя 😴','Чета 📚','Излизам с приятели','Рисувам 🎨','Спорт 🏃‍♀️']],
+ ['Любим сериал или филм в момента?',[]],
+ ['Любима песен в момента? 🎧',[]],
+ ['Какво семейно нещо обичаш най-много?',['Вечерите заедно 🍽️','Пътуванията 🚗','Филмовите вечери 🍿','Празниците 🎄']],
+ ['С какво се гордееш тази седмица? 💪',[]],
+ ['Какво искаш да научиш, което не учат в училище?',[]],
+ ['Опиши деня си с едно емоджи!',['😎','🥱','🤯','🥳','😤','😌']],
+ ['Ако спечелиш 1000 € утре, за какво ще ги дадеш?',['Дрехи 👗','Пътуване ✈️','Спестявам 🐷','Подаръци за семейството 🎁','Техника 📱']],
+ ['Кой е твоят най-добър съвет за НВО-то? 😉',[]],
+ ['Какво ти липсва най-много, докато учиш?',['Шоколад 🍫','Музика 🎵','Тишина 🤫','Мотивация 😅','Сън 😴']]];
+const dayKey=(p)=>p+'_'+kid.id+'_'+T;
+const cntGet=p=>+localStorage.getItem(dayKey(p))||0,cntInc=p=>localStorage.setItem(dayKey(p),String(cntGet(p)+1));
+function popDare(){cntInc('nvoDare');const seen=(localStorage.getItem('nvoDareSeen_'+kid.id)||'').split(',');let pool=DARES.filter(d=>!seen.includes(d[0]));if(!pool.length){pool=DARES;localStorage.removeItem('nvoDareSeen_'+kid.id)}
+  const d=pool[Math.floor(Math.random()*pool.length)];localStorage.setItem('nvoDareSeen_'+kid.id,seen.concat(d[0]).filter(Boolean).slice(-6).join(','));
+  popShow(d[1]+' · +2 ⭐',b=>{b.append(para(d[2],'pq'));const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');inp.hidden=true;
+    const r=document.createElement('div');r.className='prow';const go=btn('📷 Снимай','btn small',()=>inp.click());r.append(go,btn('Пропусни','linkish',popClose));b.append(inp,r);
+    b.append(para('Снимката не се пази никъде – само я поглеждам и ти казвам какво мисля 😉','note'));
+    inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f||!sample)return;r.remove();const w=para('👀 Гледам…','pwhy');b.append(w);
+      try{const img=await shrink(f);const g=kid.g==='m';
+        const v=await sample.json('Ти си закачлив, топъл приятел-помощник на '+(g?'13-годишно момче':'13-годишно момиче')+' на име '+kid.name+', което учи за НВО. '+(g?'То':'Тя')+' ти праща снимка на '+d[3].replace(/ѝ/g,g?'му':'ѝ')+'.\nПравила: само мило, весело и насърчително, на български, 1–2 кратки изречения с 1–2 емоджи. Никога не коментирай тялото, лицето, теглото, кожата или външния вид на човек – само предмета/дрехите/детайла, за които е снимката. Ако на снимката има лице, не го описвай. Ако снимката е неясна или е на нещо друго, пошегувай се леко и похвали за старанието. Накрая една кратка подкана да се върне към задачите.\nОтговори САМО с JSON: {"reply":"…"}',{images:[img]});
+        w.textContent=String(v&&v.reply||'😄 Супер! Хайде обратно към задачите!')}catch(e){w.textContent='📸 Не успях да я видя, но вярвам, че е супер 😄'}
+      const q=qzOf(kid);await qzSave({xp:q.xp+2});toast('+2 ⭐','За снимката!');b.append(btn('😄 Ок','btn small',popClose))}})}
+function popLex(){cntInc('nvoLex');const seen=(localStorage.getItem('nvoLexSeen_'+kid.id)||'').split(',');let ix=LEX.map((x,i)=>i).filter(i=>!seen.includes(String(i)));if(!ix.length){ix=LEX.map((x,i)=>i);localStorage.removeItem('nvoLexSeen_'+kid.id)}
+  const i=ix[Math.floor(Math.random()*ix.length)],it=LEX[i];localStorage.setItem('nvoLexSeen_'+kid.id,seen.concat(String(i)).filter(Boolean).slice(-20).join(','));
+  popShow('📒 Лексикон · +1 ⭐',b=>{b.append(para(it[0],'pq'));const done=async ans=>{ans=String(ans||'').trim();if(!ans)return;b.textContent='';
+      try{await db.doc(base()+'/fb_'+Date.now().toString(36)).set({type:'lex',kid:kid.id,name:kid.name,q:it[0],a:ans,at:new Date().toISOString()})}catch(e){}
+      const q=qzOf(kid);await qzSave({xp:q.xp+1});b.append(para(pickOne(['😂 Знаех си!','🔥 Обожавам този отговор!','😎 Записах го в тайния лексикон.','🤝 Добър избор!','✨ Интересно… ще го запомня.'],Date.now())+' +1 ⭐','pwhy'),btn('Към задачите 🚀','btn small',popClose))};
+    if(it[1].length){const g=document.createElement('div');g.className='fbopts';it[1].forEach(o=>g.append(btn(o,'',()=>done(o))));b.append(g)}
+    const ta=document.createElement('input');ta.type='text';ta.maxLength=120;ta.placeholder=it[1].length?'…или напиши свое':'Напиши кратко…';ta.className='lexin';
+    const r=document.createElement('div');r.className='prow';r.append(btn('Готово ✓','btn small',()=>done(ta.value)),btn('Пропусни','linkish',popClose));b.append(ta,r)})}
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const hm=iso=>{const d=new Date(iso||'');return isNaN(d)?'':String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const dBG=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?s:['нд','пн','вт','ср','чт','пт','сб'][d.getDay()]+', '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0')};
+function el(t,cls,txt){const x=document.createElement(t);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x}
+function renderReport(){const box=$('repBox');if(!box)return;box.textContent='';
+  if(!kids.length){box.append(el('p','note','Още няма профили.'));return}
+  kids.forEach(k=>{const docs=(allDays[k.id]||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.checkedAt||b.updatedAt||'').localeCompare(String(a.checkedAt||a.updatedAt||'')));
+    const kb=el('div','repkid');kb.append(el('h4',null,(k.av||'')+' '+k.name));
+    const wk=docs.filter(d=>d.date>=addDays(T,-6));const chk=wk.filter(d=>d.results&&d.results.length);
+    const nT=chk.reduce((a,d)=>a+d.results.length,0),nOk=chk.reduce((a,d)=>a+d.results.filter(r=>r.status==='вярно').length,0),nFix=chk.reduce((a,d)=>a+d.results.filter(r=>r.fixed).length,0);
+    const days=new Set(chk.map(d=>d.date)).size;const qs=wk.reduce((a,d)=>a+(d.chat||[]).filter(c=>c.role==='user').length,0);
+    const sm=el('div','repsum');[['Дни с работа (7 дни)',days+' / 7'],['Проверени задачи',String(nT)],['Верни',nT?Math.round(nOk/nT*100)+'%':'–'],['Поправени грешки',String(nFix)],['Въпроси в „Попитай“',String(qs)]].forEach(([a,b])=>{const c=el('div');c.append(el('b',null,b),el('span',null,a));sm.append(c)});kb.append(sm);
+    const by={};docs.filter(d=>d.date>=addDays(T,-13)).forEach(d=>(by[d.date]=by[d.date]||[]).push(d));
+    const dates=Object.keys(by).sort().reverse();if(!dates.length)kb.append(el('p','note','Няма активност през последните 2 седмици.'));
+    dates.forEach(dt=>{const dv=el('div','repday');dv.append(el('div','repdate',dBG(dt)+(dt===T?' · днес':'')));
+      by[dt].forEach(d=>{const src=d.own?'📷 от учителя':d.book?'📗 помагало':d.bonus?'⚡ бонус':'🎲 задачи на деня';const sub=d.subject==='math'?'Математика':'БЕЛ';
+        const res=d.results||[];const ok=res.filter(r=>r.status==='вярно').length,half=res.filter(r=>r.status==='частично').length,bad=res.filter(r=>r.status==='грешно'||r.status==='липсва').length,fx=res.filter(r=>r.fixed).length;
+        const qn=(d.chat||[]).filter(c=>c.role==='user').length;
+        const det=el('details','repdoc'+(!res.length?' todo':ok===res.length?' good':bad>ok?' poor':''));
+        const line=[hm(d.checkedAt||d.updatedAt),sub,src,d.topic||''].filter(Boolean).join(' · ');
+        const st=res.length?('✅ '+ok+' / '+(d.tasks||[]).length+' верни'+(half?' · ≈ '+half+' частично':'')+(bad?' · ❌ '+bad:'')+(fx?' · 🔧 поправени '+fx:'')+(d.checks>1?' · '+d.checks+' проверки':'')):'⏳ дадени '+(d.tasks||[]).length+' задачи, още не са проверени';
+        const s=el('summary');s.append(el('span','repline',line),el('span','repst',st+(d.diff>0?' · трудност '+d.diff+'/10':'')+(qn?' · 💬 '+qn+' въпроса':'')+(res.length?' · +'+dayXP(d)+' ⭐':'')));det.append(s);
+        if(d.summary)det.append(el('p','note',d.summary));
+        const rm={};res.forEach(r=>rm[r.n]=r);const ul=el('ol','reptasks');
+        (d.tasks||[]).forEach(t=>{const r=rm[t.n];const li=el('li',r?(r.status==='вярно'?'ok':r.status==='частично'?'half':'bad'):'');
+          li.append(el('div','rtq',(r?(r.status==='вярно'?(r.fixed?'🔧✓ ':'✓ '):r.status==='частично'?'≈ ':'✗ '):'· ')+String(t.text||'').replace(/\s+/g,' ').slice(0,180)));
+          if(r&&r.status!=='вярно'){const ex=[r.feedback,r.explanation].filter(Boolean).join(' — ');if(ex)li.append(el('div','rtx',String(ex).slice(0,500)))}
+          ul.append(li)});
+        if(ul.children.length)det.append(ul);
+        const asks=(d.chat||[]).filter(c=>c.role==='user').map(c=>String(c.content||'').slice(0,160));if(asks.length){const a=el('div','rtx','💬 Пита: '+asks.join(' · '));det.append(a)}
+        dv.append(det)});kb.append(dv)});
+    box.append(kb)})}
+function recentDiff(){const ds=subjDocs().filter(d=>d.diff>0).slice(0,5).map(d=>d.diff);if(!ds.length)return'';const avg=ds.reduce((a,x)=>a+x,0)/ds.length;
+  return '\nСамооценка на трудността (1 = лесно, 10 = много трудно) за последните задачи: '+ds.join(', ')+'. '+(avg>=7.5?'Задачите '+(kid.g==='m'?'му':'ѝ')+' се струват трудни – направи ги малко по-лесни, с по-ясни условия и повече междинни стъпки.':avg<=3.5?'Задачите '+(kid.g==='m'?'му':'ѝ')+' се струват лесни – направи ги малко по-трудни (ниво на трудните задачи от НВО).':'Трудността е подходяща – запази нивото.')}
+function renderFb(){const ul=$('fbList');if(!ul)return;ul.textContent='';const fb=(fbDocs).slice(0,25);
+  kids.forEach(k=>{const ds=(allDays[k.id]||[]).filter(d=>d.diff>0).slice(0,10);if(!ds.length)return;const li=document.createElement('li');
+    li.textContent=(k.av||'')+' '+k.name+': средна трудност '+(ds.reduce((a,d)=>a+d.diff,0)/ds.length).toFixed(1).replace('.',',')+' / 10 (последни: '+ds.map(d=>d.diff).join(', ')+')';ul.append(li)});
+  fb.forEach(f=>{const li=document.createElement('li');li.textContent=String(f.at||'').slice(0,10)+' · '+(f.name||'')+': '+(f.type==='lex'?'📒 '+f.q+' → '+f.a:[f.pick,f.text].filter(Boolean).join(' – '));ul.append(li)});
+  if(!ul.children.length){const li=document.createElement('li');li.className='note';li.textContent='Още няма отзиви.';ul.append(li)}}
+
+/* ---------- calendar ---------- */
+const SCHOOL=[['2026-12-10','bel','📝 Класна работа по БЕЛ'],['2026-12-18','math','📝 Класна работа по математика'],['2027-01-07','bel','📝 Контролна по БЕЛ']];
+const MBG=['януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември'];
+const rowAt=(P,D)=>{let r=P[0];P.forEach(p=>{if(p[0]<=D)r=p});return r};
+function calEvents(D){const ev=SCHOOL.filter(e=>e[0]===D).map(e=>e[2]);['math','bel'].forEach(s=>{const x=(settings&&settings[s])||DEF_DATES[s];if(x===D)ev.push('🎓 НВО '+(s==='math'?'математика':'БЕЛ'))});return ev}
+function daySum(k,D){const ds=(allDays[k.id]||[]).filter(d=>d.date===D);const o={};
+  ds.forEach(d=>{const s=d.subject==='math'?'math':'bel';const x=o[s]||(o[s]={ok:0,n:0,todo:0,docs:[]});x.docs.push(d);const r=d.results||[];
+    if(r.length){x.n+=r.length;x.ok+=r.filter(q=>q.status==='вярно').length+r.filter(q=>q.status==='частично').length*.5}else x.todo+=(d.tasks||[]).length});return o}
+const pctCls=x=>!x.n?'todo':x.ok/x.n>=.75?'good':x.ok/x.n>=.4?'mid':'poor';
+function planFor(D){const m=rowAt(MATH,D),b=rowAt(BEL,D);const L=weekLessons(m);
+  return [['Математика',m[1]+(L.length?' · учебник: '+(L.length>1?'уроци '+L[0].n+'–'+L[L.length-1].n:'урок '+L[0].n)+', с. '+L[0].p[0]+'–'+L[L.length-1].p.slice(-1)[0]:'')+(ARH[m[0]]?' · помагало: '+ARH[m[0]]:'')],['БЕЛ',b[1]+(b[2]?' · '+b[2]:'')]]}
+function upcoming(D,n){const out=[];for(let i=0;i<=n;i++){const x=addDays(D,i);calEvents(x).forEach(e=>out.push([x,e]))}return out}
+function renderCal(box,k){if(!box||!k)return;const st=box._st||(box._st={mode:'month',a:T,sel:T});box.textContent='';
+  const tm=addDays(T,1);
+  const card=el('div','calnext');card.append(el('h4',null,'🌅 Утре, '+dBG(tm)));const ul=el('ul');planFor(tm).forEach(([a,b])=>{const li=el('li');li.append(el('b',null,a+': '),document.createTextNode(b));ul.append(li)});card.append(ul);
+  const up=upcoming(T,14);if(up.length)card.append(el('p','calev',up.map(([d,e])=>e+' – '+(d===T?'днес':d===tm?'утре':dBG(d)+' (след '+Math.round((pd(d)-today0)/864e5)+' дни)')).join(' · ')));box.append(card);
+  const bar=el('div','calbar');const prev=el('button','btn ghost','‹'),next=el('button','btn ghost','›'),tod=el('button','btn ghost','Днес');
+  const mb=el('button','btn ghost'+(st.mode==='month'?' on':''),'Месец'),wb=el('button','btn ghost'+(st.mode==='week'?' on':''),'Седмица');
+  const A=new Date(st.a+'T12:00:00');let days=[],title;
+  if(st.mode==='month'){const f=new Date(A.getFullYear(),A.getMonth(),1,12);const off=(f.getDay()+6)%7;const s0=addDays(iso(f),-off);for(let i=0;i<42;i++)days.push(addDays(s0,i));
+    if(pd(days[35]).getMonth()!==A.getMonth())days=days.slice(0,35);title=MBG[A.getMonth()]+' '+A.getFullYear()}
+  else{const off=(A.getDay()+6)%7;const s0=addDays(st.a,-off);for(let i=0;i<7;i++)days.push(addDays(s0,i));title=dBG(days[0])+' – '+dBG(days[6])}
+  const step=d=>{if(st.mode==='month'){const x=new Date(A.getFullYear(),A.getMonth()+d,1,12);st.a=iso(x)}else st.a=addDays(st.a,7*d);renderCal(box,k)};
+  prev.onclick=()=>step(-1);next.onclick=()=>step(1);tod.onclick=()=>{st.a=T;st.sel=T;renderCal(box,k)};mb.onclick=()=>{st.mode='month';renderCal(box,k)};wb.onclick=()=>{st.mode='week';renderCal(box,k)};
+  bar.append(prev,el('b','caltitle',title),next,tod,mb,wb);box.append(bar);
+  const g=el('div','calgrid'+(st.mode==='week'?' wk':''));['пн','вт','ср','чт','пт','сб','нд'].forEach(x=>g.append(el('div','calhd',x)));
+  days.forEach(D=>{const dd=pd(D);const c=el('button','calday'+(st.mode==='month'&&dd.getMonth()!==A.getMonth()?' out':'')+(D===T?' today':'')+(D===tm?' tmrw':'')+(D===st.sel?' sel':''));
+    c.append(el('span','caln',String(dd.getDate())+(D===T?' · днес':D===tm?' · утре':'')));const s=daySum(k,D);
+    [['math','М'],['bel','Б']].forEach(([key,lab])=>{const x=s[key];if(!x)return;c.append(el('span','calchip '+pctCls(x),lab+' '+(x.n?(Math.round(x.ok*10)/10+'/'+x.n):'⏳')))});
+    calEvents(D).forEach(e=>c.append(el('span','calevt',e.split(' ')[0]+' '+e.split(' ').slice(1).join(' ').replace(/по |работа /g,''))));
+    if(st.mode==='week'&&D>=T&&!Object.keys(s).length)planFor(D).forEach(([a,b])=>c.append(el('span','calplan',(a==='БЕЛ'?'Б: ':'М: ')+(t=>t.length>34?t.slice(0,32)+'…':t)(b.split(' · ')[0].split(':')[0]))));
+    c.onclick=()=>{st.sel=D;renderCal(box,k)};g.append(c)});box.append(g);
+  box.append(el('p','note','М = математика, Б = БЕЛ; числата са верни / проверени задачи (частично верните се броят за половин). Зелено ≥ 75%, жълто 40–75%, червено под 40%, ⏳ = още не са проверени.'));
+  const D=st.sel,det=el('div','caldet');det.append(el('h4',null,dBG(D)+(D===T?' · днес':D===tm?' · утре':'')));
+  calEvents(D).forEach(e=>det.append(el('p','calev',e)));
+  const s=daySum(k,D);const docs=[].concat(...Object.values(s).map(x=>x.docs)).sort((a,b)=>String(a.checkedAt||a.updatedAt||'').localeCompare(String(b.checkedAt||b.updatedAt||'')));
+  if(docs.length)docs.forEach(d=>{const res=d.results||[];const ok=res.filter(r=>r.status==='вярно').length;
+    const src=d.own?'📷 от учителя':d.book?'📗 помагало':d.bonus?'⚡ бонус':'🎲 задачи на деня';
+    const x=el('details','repdoc'+(!res.length?' todo':ok===res.length?' good':ok*2<res.length?' poor':''));const sm=el('summary');
+    sm.append(el('span','repline',[hm(d.checkedAt||d.updatedAt),d.subject==='math'?'Математика':'БЕЛ',src,d.topic||''].filter(Boolean).join(' · ')),el('span','repst',res.length?'✅ '+ok+' от '+(d.tasks||[]).length+' верни'+(res.length?' · +'+dayXP(d)+' ⭐':''):'⏳ '+(d.tasks||[]).length+' задачи, още не са проверени'));x.append(sm);
+    const rm={};res.forEach(r=>rm[r.n]=r);const ol=el('ol','reptasks');(d.tasks||[]).forEach(t=>{const r=rm[t.n];const li=el('li',r?(r.status==='вярно'?'ok':r.status==='частично'?'half':'bad'):'');
+      li.append(el('div','rtq',(r?(r.status==='вярно'?'✓ ':r.status==='частично'?'≈ ':'✗ '):'· ')+String(t.text||'').replace(/\s+/g,' ').slice(0,180)));
+      if(r&&r.status!=='вярно'){const ex=[r.feedback,r.explanation].filter(Boolean).join(' — ');if(ex)li.append(el('div','rtx',String(ex).slice(0,400)))}ol.append(li)});
+    if(ol.children.length)x.append(ol);det.append(x)});
+  else if(D<T)det.append(el('p','note','Този ден няма решавани задачи.'));
+  if(D>=T){det.append(el('p','calpl','Какво предстои по плана:'));const u=el('ul');planFor(D).forEach(([a,b])=>{const li=el('li');li.append(el('b',null,a+': '),document.createTextNode(b));u.append(li)});det.append(u)}
+  box.append(det)}
+function renderCalPar(){const box=$('calPar');if(!box)return;if(!kids.length){box.textContent='';box.append(el('p','note','Още няма профили.'));return}
+  let k=kids.find(x=>x.id===box._kid)||kids[0];box._kid=k.id;
+  if(kids.length>1){const sw=el('div','topbtns');kids.forEach(x=>{const b=el('button','btn ghost'+(x.id===k.id?' on':''),(x.av||'')+' '+x.name);b.onclick=()=>{box._kid=x.id;renderCalPar()};sw.append(b)});
+    const inner=el('div');box.textContent='';box.append(sw,inner);inner._st=box._st2||(box._st2={mode:'month',a:T,sel:T});renderCal(inner,k)}
+  else renderCal(box,k)}
+
+/* ---------- boot ---------- */
+(async()=>{
+  const timer=setTimeout(()=>{if(!pid){$('offMsg').textContent='Данните още не се зареждат. Проверете връзката или отворете страницата в Claude.';show('off')}},10000);
+  const U=n=>window.claude&&claude.use?claude.use(n).catch(()=>null):Promise.resolve(null);
+  [db,user,sample,dict,tts]=await Promise.all([U('db'),U('user'),U('sample'),U('dictation'),U('tts')]);initVoice();
+  if(!db||!user){clearTimeout(timer);show('off');return}
+  pid=await user.id();clearTimeout(timer);
+  if(!pid){show('off');return}
+  let first=true;
+  db.collection(base()).onSnapshot(sn=>{
+    const all=sn.docs.map(d=>Object.assign({id:d.id},d.data()));
+    settings=all.find(d=>d.id==='settings')||null;fbDocs=all.filter(d=>d.type==='feedback'||d.type==='lex').sort((a,b)=>String(b.at).localeCompare(String(a.at)));if($('parDlg').open)renderFb();
+    kids=all.filter(d=>d.type==='kid').sort((a,b)=>String(a.created).localeCompare(String(b.created)));
+    syncKidSubs();syncBook();renderKids();if($('parDlg').open)renderReqs();
+    if(first){first=false;const want=(location.hash||'').slice(1)||localStorage.getItem('nvoKid');if(want&&kids.some(k=>k.id===want)){openChild(want);return}show('fam');if(!kids.length)openKid(null);return}
+    if(kid){const k=kids.find(x=>x.id===kid.id);if(!k){kid=null;show('fam')}else{kid=k;refreshKid()}}
+  },err=>{$('offMsg').textContent='Не успях да заредя профилите ('+(err&&err.code||'грешка')+').';show('off')});
+})();
+}
+</script>
+</body>
+</html>

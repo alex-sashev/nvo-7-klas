@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>НВО 7. клас</title>
+<link rel="manifest" href="launch.webmanifest">
+<meta name="theme-color" content="#2340ff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="НВО 7">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Launcher: installs as an app icon and opens the НВО app inside Claude (runs on the Claude plan). */
+:root{--ink:#14122b;--pop:#c8ff2e}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:17px/1.45 Rubik,system-ui,sans-serif;color:#fff;background:#2340ff;background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px),linear-gradient(120deg,#2340ff 0 58%,#d81b6c 58%);background-size:14px 14px,100% 100%;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left))}
+main{width:100%;max-width:440px;text-align:center}
+img{width:112px;height:112px;border-radius:26px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-4deg)}
+h1{font:800 clamp(34px,9vw,46px)/1.05 Unbounded,Rubik,sans-serif;letter-spacing:-.02em;margin:22px 0 8px}
+p{margin:0 0 22px}
+.btn{display:block;width:100%;min-height:56px;margin:12px 0;border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);font:800 18px Rubik,sans-serif;color:var(--ink);background:var(--pop);text-decoration:none;cursor:pointer;padding:14px}
+.btn.alt{background:#fff}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.how{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;text-align:left;font-size:15px;margin-top:18px}
+.how b{font-weight:800}
+small{display:block;margin-top:16px;opacity:.9;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="">
+  <h1>НВО 7. клас</h1>
+  <p id="sub">Математика и БЕЛ – по малко всеки ден.</p>
+  <a class="btn" id="open" href="https://claude.ai/artifact/YOUR-ARTIFACT-ID">Отвори приложението 🚀</a>
+  <button class="btn alt" id="inst" type="button">📲 Инсталирай като приложение</button>
+  <div class="how" id="how" hidden></div>
+  <small>Работи с профила ти в Claude – влез веднъж и после отваряш с едно докосване.</small>
+</main>
+<script>
+{
+const APP='https://claude.ai/artifact/YOUR-ARTIFACT-ID';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+const $=id=>document.getElementById(id);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// launched from the installed icon: go straight to the app
+if(standalone){$('inst').hidden=true;$('sub').textContent='Отварям…';location.replace(APP)}
+let evt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e});
+addEventListener('appinstalled',()=>{$('inst').hidden=true;$('how').hidden=false;$('how').innerHTML='<b>Готово!</b> Иконата „НВО 7“ е на началния екран / в приложенията.'});
+$('inst').onclick=async()=>{
+  if(evt){evt.prompt();await evt.userChoice.catch(()=>{});evt=null;return}
+  const h=$('how');h.hidden=false;
+  h.innerHTML=ios
+    ?'<b>На iPhone / iPad (в Safari):</b><br>1. Натисни бутона „Сподели“ □↑ долу.<br>2. Избери „Добави към началния екран“.<br>3. Натисни „Добави“.'
+    :/android/i.test(ua)
+    ?'<b>На Android (в Chrome):</b><br>Менюто ⋮ горе вдясно → „Инсталиране на приложението“ или „Добавяне към началния екран“.'
+    :'<b>На компютъра (Chrome или Edge):</b><br>Иконата за инсталиране ⊕ в адресната лента, или менюто ⋮ → „Инсталиране на НВО 7. клас“.<br><b>Safari на Mac:</b> меню „Файл“ → „Добави към Dock“.';
+};
+}
+</script>
+</body>
+</html>

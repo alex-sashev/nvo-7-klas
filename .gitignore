@@ -1,0 +1,6 @@
+# Book content is copyrighted and lives in a separate private repo
+app/book.json
+app/fig/
+server/private/config.php
+server/private/settings.php
+.DS_Store

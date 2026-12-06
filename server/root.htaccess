@@ -1,0 +1,10 @@
+# nvo.example.com is parked on this site.
+# It serves /launch: an installable launcher that opens the НВО app inside Claude (Claude plan, no API costs).
+# The standalone version stays in /nvo – to use it, upload root.htaccess.standalone as this file.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^nvo\.example\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://nvo.example.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^nvo\.example\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/launch/
+RewriteRule ^(.*)$ /launch/$1 [L]
